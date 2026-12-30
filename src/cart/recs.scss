@@ -1,0 +1,67 @@
+/* Recommended for your store */
+.kevlo-sc-recs {
+	border-color: color-mix( in srgb, var( --kevlo-blue ) 25%, transparent );
+}
+
+.kevlo-sc-rec {
+	display: flex;
+	gap: 12px;
+	padding-top: 14px;
+	border-top: 1px solid var( --kevlo-line-soft );
+
+	&:first-child {
+		padding-top: 0;
+		border-top: 0;
+	}
+
+	h4 {
+		margin: 2px 0 4px;
+		font-size: 14px;
+	}
+
+	p {
+		margin: 0 0 8px;
+		font-size: 13px;
+		line-height: 1.5;
+		color: var( --kevlo-text );
+	}
+}
+
+.kevlo-sc-rec__icon {
+	flex: none;
+	display: grid;
+	place-items: center;
+	width: 32px;
+	height: 32px;
+	border-radius: 8px;
+	background: color-mix( in srgb, var( --kevlo-blue ) 12%, transparent );
+	color: var( --kevlo-blue );
+}
+
+.kevlo-sc-rec__body {
+	min-width: 0;
+}
+
+.kevlo-sc-rec .kevlo-sc-rec__detail {
+	font-weight: 600;
+	color: var( --kevlo-ink );
+}
+
+.kevlo-sc-rec__confirm {
+	padding: 10px 12px;
+	border-radius: 8px;
+	background: var( --kevlo-bg );
+}
+
+.kevlo-sc-rec__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.kevlo-sc-recs__intro {
+	margin: 0 0 14px;
+	color: var( --kevlo-muted );
+	font-size: 13px;
+	line-height: 1.55;
+}

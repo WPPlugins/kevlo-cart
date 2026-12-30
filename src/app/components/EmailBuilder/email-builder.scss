@@ -1,0 +1,885 @@
+/* Email builder (EmailBuilder.js). Uses the tokens from styles/main.scss. */
+
+.kevlo-eb {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+
+	&__section {
+		border: 1px solid var( --kevlo-line );
+		border-radius: var( --kevlo-radius-lg );
+		background: var( --kevlo-surface );
+		box-shadow: var( --kevlo-shadow-sm );
+	}
+
+	&__section-head {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		padding: 10px 12px;
+		border-bottom: 1px solid var( --kevlo-line-soft );
+		flex-wrap: wrap;
+
+		strong {
+			font-size: 13px;
+			color: var( --kevlo-ink );
+		}
+	}
+
+	&__swatch {
+		width: 18px;
+		height: 18px;
+		border-radius: 5px;
+		border: 1px solid var( --kevlo-line );
+		background-size: cover;
+		background-position: center;
+		flex: 0 0 auto;
+	}
+
+	&__style-toggle {
+		display: inline-flex;
+		align-items: center;
+		gap: 5px;
+		border: 1px solid var( --kevlo-line );
+		background: #fff;
+		color: var( --kevlo-text );
+		border-radius: 14px;
+		padding: 3px 10px;
+		font-size: 12px;
+		cursor: pointer;
+
+		&:hover,
+		&.is-on {
+			border-color: var( --kevlo-blue-100 );
+			background: var( --kevlo-blue-50 );
+			color: var( --kevlo-blue );
+		}
+	}
+
+	&__spacer {
+		flex: 1 1 auto;
+	}
+
+	&__icon {
+		width: 26px;
+		height: 26px;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		border: 0;
+		border-radius: 6px;
+		background: transparent;
+		color: var( --kevlo-muted );
+		cursor: pointer;
+
+		&:hover:not( :disabled ) {
+			background: var( --kevlo-bg );
+			color: var( --kevlo-ink );
+		}
+
+		&.is-danger:hover:not( :disabled ) {
+			background: var( --kevlo-red-50 );
+			color: var( --kevlo-red );
+		}
+
+		&.is-flip svg {
+			transform: rotate( 180deg );
+		}
+
+		&:disabled {
+			opacity: 0.35;
+			cursor: default;
+		}
+	}
+
+	&__section-style {
+		padding: 12px 14px;
+		background: #f9fbfc;
+		border-bottom: 1px solid var( --kevlo-line-soft );
+		display: flex;
+		flex-direction: column;
+		gap: 12px;
+
+		.kevlo-field {
+			margin: 0;
+		}
+	}
+
+	&__row {
+		display: grid;
+		grid-template-columns: repeat( auto-fit, minmax( 180px, 1fr ) );
+		gap: 10px 14px;
+		align-items: start;
+
+		.kevlo-field {
+			margin: 0;
+		}
+	}
+
+	&__label {
+		display: block;
+		font-size: 12px;
+		font-weight: 600;
+		color: var( --kevlo-ink );
+		margin-bottom: 6px;
+	}
+
+	&__color-row {
+		display: flex;
+		align-items: center;
+		gap: 6px;
+
+		input[type="color"] {
+			width: 34px;
+			height: 34px;
+			padding: 2px;
+			border: 1px solid var( --kevlo-line );
+			border-radius: 8px;
+			background: #fff;
+			cursor: pointer;
+			flex: 0 0 auto;
+		}
+
+		.kevlo-input {
+			flex: 1 1 auto;
+			min-width: 0;
+		}
+	}
+
+	&__link {
+		background: none;
+		border: 0;
+		padding: 0;
+		font-size: 12px;
+		color: var( --kevlo-blue );
+		cursor: pointer;
+		white-space: nowrap;
+
+		&:hover {
+			text-decoration: underline;
+		}
+	}
+
+	&__hint {
+		display: block;
+		margin-top: 4px;
+		font-size: 11px;
+		color: var( --kevlo-muted );
+	}
+
+	&__blocks {
+		padding: 10px 12px 12px;
+		display: flex;
+		flex-direction: column;
+		gap: 8px;
+	}
+
+	&__columns {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+
+		&.is-1-2 {
+			grid-template-columns: 1fr 1.6fr;
+		}
+
+		&.is-2-1 {
+			grid-template-columns: 1.6fr 1fr;
+		}
+
+		> div {
+			min-width: 0;
+		}
+
+		> div + div {
+			border-left: 1px dashed var( --kevlo-line );
+		}
+
+		.kevlo-eb__blocks {
+			padding-top: 4px;
+		}
+
+		@media ( max-width: 900px ) {
+			grid-template-columns: 1fr !important;
+
+			> div + div {
+				border-left: 0;
+				border-top: 1px dashed var( --kevlo-line );
+			}
+		}
+	}
+
+	&__col-label {
+		display: block;
+		padding: 8px 12px 0;
+		font-size: 11px;
+		font-weight: 600;
+		letter-spacing: 0.4px;
+		text-transform: uppercase;
+		color: var( --kevlo-muted );
+	}
+
+	&__note {
+		display: flex;
+		gap: 8px;
+		align-items: flex-start;
+		margin: 0;
+		padding: 10px 12px;
+		border-radius: var( --kevlo-radius );
+		background: var( --kevlo-blue-50 );
+		font-size: 12px;
+		line-height: 1.5;
+		color: var( --kevlo-text );
+
+		svg {
+			flex: none;
+			margin-top: 1px;
+		}
+	}
+
+	&__block {
+		border: 1px solid var( --kevlo-line-soft );
+		border-radius: var( --kevlo-radius );
+		background: #fff;
+
+		&.is-open {
+			border-color: var( --kevlo-blue-100 );
+			box-shadow: 0 0 0 3px var( --kevlo-blue-50 );
+		}
+	}
+
+	&__block-head {
+		display: flex;
+		align-items: center;
+		gap: 2px;
+		padding: 4px 6px 4px 4px;
+	}
+
+	&__block-title {
+		flex: 1 1 auto;
+		min-width: 0;
+		display: flex;
+		align-items: baseline;
+		gap: 8px;
+		border: 0;
+		background: transparent;
+		padding: 6px 8px;
+		text-align: left;
+		cursor: pointer;
+		border-radius: 6px;
+		font: inherit;
+
+		strong {
+			font-size: 12px;
+			color: var( --kevlo-ink );
+			flex: 0 0 auto;
+		}
+
+		span {
+			font-size: 12px;
+			color: var( --kevlo-muted );
+			white-space: nowrap;
+			overflow: hidden;
+			text-overflow: ellipsis;
+		}
+
+		&:hover {
+			background: var( --kevlo-bg );
+		}
+	}
+
+	&__block-body {
+		padding: 4px 12px 14px;
+		display: flex;
+		flex-direction: column;
+		gap: 12px;
+
+		.kevlo-field {
+			margin: 0;
+		}
+	}
+
+	&__image {
+		display: flex;
+		gap: 12px;
+		align-items: center;
+
+		img,
+		&-empty {
+			width: 72px;
+			height: 72px;
+			border-radius: 8px;
+			object-fit: cover;
+			border: 1px solid var( --kevlo-line );
+			flex: 0 0 auto;
+		}
+
+		&-empty {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			color: var( --kevlo-muted );
+			background: var( --kevlo-bg );
+		}
+
+		> div {
+			flex: 1 1 auto;
+			min-width: 0;
+			display: flex;
+			flex-direction: column;
+			gap: 6px;
+			align-items: flex-start;
+
+			.kevlo-input {
+				width: 100%;
+			}
+		}
+	}
+
+	&__empty {
+		margin: 4px 0;
+		font-size: 12px;
+		color: var( --kevlo-muted );
+	}
+
+	&__add-block {
+		align-self: flex-start;
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+		border: 1px dashed var( --kevlo-line );
+		background: transparent;
+		color: var( --kevlo-blue );
+		border-radius: 8px;
+		padding: 6px 12px;
+		font-size: 12px;
+		font-weight: 500;
+		cursor: pointer;
+
+		&:hover {
+			border-color: var( --kevlo-blue );
+			background: var( --kevlo-blue-50 );
+		}
+	}
+
+	&__add-section {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 8px;
+		border: 2px dashed var( --kevlo-line );
+		background: transparent;
+		color: var( --kevlo-blue );
+		border-radius: var( --kevlo-radius-lg );
+		padding: 14px;
+		font-size: 13px;
+		font-weight: 600;
+		cursor: pointer;
+
+		&:hover {
+			border-color: var( --kevlo-blue );
+			background: var( --kevlo-blue-50 );
+		}
+	}
+
+	.kevlo-dropdown {
+		align-self: flex-start;
+	}
+}
+
+/* Mode switch and starter picker in the email composer. */
+.kevlo-eb-mode {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	margin-bottom: 10px;
+	flex-wrap: wrap;
+}
+
+.kevlo-eb-starters {
+	display: grid;
+	grid-template-columns: repeat( auto-fill, minmax( 150px, 1fr ) );
+	gap: 10px;
+
+	button {
+		display: flex;
+		flex-direction: column;
+		gap: 4px;
+		text-align: left;
+		padding: 0 0 12px;
+		border: 1px solid var( --kevlo-line );
+		border-radius: var( --kevlo-radius-lg );
+		background: #fff;
+		cursor: pointer;
+		overflow: hidden;
+		font: inherit;
+
+		strong,
+		small {
+			padding: 0 12px;
+		}
+
+		strong {
+			font-size: 13px;
+			color: var( --kevlo-ink );
+		}
+
+		small {
+			font-size: 11px;
+			color: var( --kevlo-muted );
+		}
+
+		&:hover {
+			border-color: var( --kevlo-blue );
+			box-shadow: 0 0 0 3px var( --kevlo-blue-50 );
+		}
+	}
+}
+
+.kevlo-eb-thumb {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	height: 78px;
+	padding: 10px 12px;
+	margin-bottom: 6px;
+	background: var( --kevlo-bg );
+
+	span {
+		display: block;
+		height: 8px;
+		border-radius: 4px;
+		background: #d5dde4;
+	}
+
+	.is-hero {
+		height: 26px;
+		border-radius: 6px;
+	}
+
+	.is-short {
+		width: 55%;
+	}
+
+	.is-button {
+		width: 36%;
+		height: 12px;
+		border-radius: 6px;
+	}
+}
+
+/* "Write with AI" */
+.kevlo-eb-starters .kevlo-eb-starters__ai {
+	border-color: var( --kevlo-purple );
+	box-shadow: 0 0 0 1px var( --kevlo-purple ) inset;
+}
+
+.kevlo-eb-thumb.is-ai {
+	align-items: center;
+	justify-content: center;
+	background: linear-gradient( 135deg, var( --kevlo-purple-50 ), #e6f0ff );
+	color: var( --kevlo-purple );
+}
+
+.kevlo-eb-thumb.is-code {
+	align-items: center;
+	justify-content: center;
+	background: #1f2937;
+	color: #e5e7eb;
+	font: 600 18px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+/* Custom HTML code box. */
+.kevlo-code__bar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	margin: 0 0 8px;
+}
+
+.kevlo-code__size {
+	margin-left: auto;
+	font-size: 12px;
+	color: var( --kevlo-muted );
+}
+
+.kevlo-input.kevlo-code {
+	display: block;
+	width: 100%;
+	min-height: 420px;
+	padding: 12px 14px;
+	font: 12.5px/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	white-space: pre;
+	overflow-wrap: normal;
+	overflow-x: auto;
+	tab-size: 2;
+	resize: vertical;
+	background: #fbfbfc;
+}
+
+.kevlo-ai__format {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	padding: 0 0 4px;
+
+	.kevlo-segmented {
+		align-self: flex-start;
+	}
+
+	.kevlo-help {
+		margin: 0;
+	}
+}
+
+.kevlo-eb__ai-link {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	color: var( --kevlo-purple ) !important;
+	font-weight: 600;
+}
+
+.kevlo-eb__note.is-ai {
+	background: var( --kevlo-purple-50 );
+	margin-bottom: 10px;
+
+	svg {
+		color: var( --kevlo-purple );
+	}
+}
+
+.kevlo-ai {
+	display: flex;
+	flex-direction: column;
+	gap: 22px;
+
+	&__step {
+		h3 {
+			display: flex;
+			align-items: center;
+			gap: 8px;
+			margin: 0 0 8px;
+			font-size: 14px;
+		}
+
+		.kevlo-help {
+			margin: 6px 0 0;
+		}
+
+		.kevlo-callout {
+			margin-top: 8px;
+		}
+	}
+
+	&__num {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 22px;
+		height: 22px;
+		border-radius: 50%;
+		background: var( --kevlo-purple );
+		color: #fff;
+		font-size: 12px;
+		font-weight: 700;
+	}
+
+	&__prompt {
+		details {
+			margin-top: 10px;
+			font-size: 12px;
+		}
+
+		summary {
+			cursor: pointer;
+			color: var( --kevlo-muted );
+		}
+
+		pre {
+			max-height: 220px;
+			overflow: auto;
+			margin: 8px 0 0;
+			padding: 10px 12px;
+			border-radius: var( --kevlo-radius );
+			background: var( --kevlo-bg );
+			font-size: 11px;
+			line-height: 1.5;
+			white-space: pre-wrap;
+			word-break: break-word;
+		}
+	}
+
+	&__reply {
+		font-family: 'SFMono-Regular', Menlo, Consolas, monospace;
+		font-size: 12px;
+	}
+
+	&__todo {
+		margin: 6px 0 0 18px;
+		list-style: disc;
+
+		li {
+			margin: 0 0 2px;
+		}
+
+		&-note {
+			margin: 8px 0 0;
+			font-weight: 600;
+		}
+
+		&-actions {
+			display: inline-flex;
+			flex-wrap: wrap;
+			gap: 12px;
+		}
+	}
+
+	&__ideas {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 6px;
+		margin: 0 0 8px;
+
+		> span {
+			font-size: 12px;
+			color: var( --kevlo-muted );
+			margin-right: 2px;
+		}
+	}
+
+	&__idea {
+		padding: 4px 11px;
+		border: 1px solid var( --kevlo-line );
+		border-radius: 999px;
+		background: #fff;
+		color: var( --kevlo-ink );
+		font: 500 12px/1.4 var( --kevlo-font );
+		cursor: pointer;
+
+		&:hover {
+			border-color: var( --kevlo-purple, #7c3aed );
+			color: var( --kevlo-purple, #7c3aed );
+		}
+
+		&:focus-visible {
+			outline: 2px solid var( --kevlo-purple, #7c3aed );
+			outline-offset: 2px;
+		}
+	}
+}
+
+/* Saved email templates in the layout picker. */
+.kevlo-eb-saved {
+	margin: 0 0 14px;
+
+	&__title {
+		display: block;
+		margin: 0 0 6px;
+		font-size: 12px;
+		font-weight: 600;
+		color: var( --kevlo-muted );
+		text-transform: uppercase;
+		letter-spacing: 0.04em;
+	}
+}
+
+.kevlo-eb-thumb.is-saved {
+	align-items: center;
+	justify-content: center;
+	background: var( --kevlo-bg );
+	color: var( --kevlo-muted );
+}
+
+/* Design gallery in the layout picker. */
+.kevlo-eb-designs {
+	margin: 18px 0 0;
+
+	&__head {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 4px 10px;
+		margin: 0 0 8px;
+
+		.kevlo-eb-saved__title {
+			margin: 0;
+		}
+	}
+
+	&__filters {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 6px;
+		margin: 0 0 12px;
+
+		button {
+			padding: 5px 12px;
+			border: 1px solid var( --kevlo-line );
+			border-radius: 999px;
+			background: #fff;
+			font: inherit;
+			font-size: 13px;
+			color: var( --kevlo-ink );
+			cursor: pointer;
+
+			&:hover {
+				border-color: var( --kevlo-blue );
+			}
+
+			&.is-active {
+				border-color: var( --kevlo-blue );
+				background: var( --kevlo-blue-50 );
+				color: var( --kevlo-blue-700 );
+				font-weight: 600;
+			}
+		}
+	}
+
+	&__grid {
+		display: grid;
+		grid-template-columns: repeat( auto-fill, minmax( 180px, 1fr ) );
+		gap: 12px;
+	}
+}
+
+.kevlo-eb-design {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	padding: 0 0 12px;
+	border: 1px solid var( --kevlo-line );
+	border-radius: var( --kevlo-radius-lg );
+	background: #fff;
+	text-align: left;
+	font: inherit;
+	cursor: pointer;
+	overflow: hidden;
+
+	&:hover,
+	&:focus-visible {
+		border-color: var( --kevlo-blue );
+		box-shadow: 0 0 0 1px var( --kevlo-blue ) inset;
+	}
+
+	strong,
+	small {
+		padding: 0 12px;
+	}
+
+	strong {
+		margin-top: 6px;
+		font-size: 13px;
+		color: var( --kevlo-ink );
+	}
+
+	small {
+		font-size: 12px;
+		line-height: 1.4;
+		color: var( --kevlo-muted );
+	}
+
+	&__thumb {
+		position: relative;
+		display: block;
+		height: 230px;
+		overflow: hidden;
+		background: #f4f6f8;
+		border-bottom: 1px solid var( --kevlo-line );
+
+		iframe {
+			position: absolute;
+			top: 0;
+			left: 0;
+			height: 1400px;
+			border: 0;
+			transform-origin: 0 0;
+			pointer-events: none;
+		}
+	}
+
+	&__loading {
+		position: absolute;
+		inset: 16px;
+		border-radius: 8px;
+		background: linear-gradient( 90deg, #eceff3 0%, #f7f8fa 50%, #eceff3 100% );
+		background-size: 200% 100%;
+		animation: kevlo-eb-shimmer 1.4s ease-in-out infinite;
+
+		&.is-failed {
+			animation: none;
+		}
+	}
+}
+
+@keyframes kevlo-eb-shimmer {
+	from {
+		background-position: 100% 0;
+	}
+
+	to {
+		background-position: -100% 0;
+	}
+}
+
+/* Composer actions: rounded buttons with an icon, instead of text links. */
+.kevlo-eb-mode__links {
+	display: inline-flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+}
+
+.kevlo-eb-pill,
+.kevlo-eb-mode__links .kevlo-eb-pill {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 5px 12px;
+	border: 1px solid var( --kevlo-line );
+	border-radius: 999px;
+	background: #fff;
+	color: var( --kevlo-ink );
+	font: inherit;
+	font-size: 12.5px;
+	font-weight: 600;
+	line-height: 1.4;
+	text-decoration: none;
+	cursor: pointer;
+	transition: border-color 0.15s, background 0.15s, color 0.15s;
+
+	svg {
+		flex: none;
+		color: var( --kevlo-muted );
+	}
+
+	&:hover,
+	&:focus-visible {
+		border-color: var( --kevlo-blue );
+		background: var( --kevlo-blue-50 );
+		color: var( --kevlo-blue );
+		text-decoration: none;
+
+		svg {
+			color: currentColor;
+		}
+	}
+}
+
+.kevlo-eb-pill.kevlo-eb__ai-link {
+	border-color: color-mix( in srgb, var( --kevlo-purple ) 30%, #fff );
+	background: var( --kevlo-purple-50 );
+
+	svg {
+		color: var( --kevlo-purple );
+	}
+
+	&:hover,
+	&:focus-visible {
+		border-color: var( --kevlo-purple );
+		background: var( --kevlo-purple-50 );
+		color: var( --kevlo-purple ) !important;
+	}
+}

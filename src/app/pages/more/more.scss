@@ -1,0 +1,108 @@
+/* More from Kevlo */
+
+.kevlo-more__group {
+	margin: 8px 0 12px;
+	font-size: 15px;
+	font-weight: 600;
+}
+
+.kevlo-more__grid {
+	display: grid;
+	grid-template-columns: repeat( auto-fill, minmax( 260px, 1fr ) );
+	gap: 16px;
+	margin: 0 0 28px;
+	padding: 0;
+	list-style: none;
+}
+
+.kevlo-more__item {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+	padding: 20px;
+	border: 1px solid var( --kevlo-line-soft );
+	border-radius: var( --kevlo-radius-lg );
+	background: var( --kevlo-surface );
+	box-shadow: var( --kevlo-shadow-sm );
+}
+
+.kevlo-more__head {
+	display: flex;
+	gap: 12px;
+	align-items: flex-start;
+
+	h2 {
+		display: flex;
+		gap: 6px;
+		align-items: center;
+		margin: 0 0 2px;
+		font-size: 16px;
+		font-weight: 600;
+	}
+
+	p {
+		margin: 0;
+		font-size: 13px;
+	}
+}
+
+.kevlo-more__crown {
+	flex: none;
+	color: #d98b00;
+}
+
+.kevlo-more__mark {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+	width: 40px;
+	height: 40px;
+	border-radius: 10px;
+	background: linear-gradient( 135deg, #0050f0, #05e6d2 );
+	color: #fff;
+	font-size: 18px;
+	font-weight: 800;
+}
+
+.is-pro .kevlo-more__mark {
+	background: linear-gradient( 135deg, #6b46ff, #0050f0 );
+}
+
+.kevlo-more__features {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	flex: 1;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	font-size: 13px;
+
+	li {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+	}
+
+	svg {
+		color: var( --kevlo-green );
+		flex-shrink: 0;
+	}
+}
+
+.kevlo-more__foot {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+
+	.kevlo-button {
+		margin-left: auto;
+	}
+
+	.kevlo-muted {
+		margin-left: auto;
+		font-size: 13px;
+	}
+}

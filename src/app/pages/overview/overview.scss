@@ -1,0 +1,162 @@
+.kevlo-overview {
+	&__sections {
+		display: flex;
+		flex-direction: column;
+		gap: 20px;
+		transition: opacity 0.15s;
+
+		&.is-loading {
+			opacity: 0.6;
+		}
+	}
+
+	&__loading {
+		display: flex;
+		flex-direction: column;
+		gap: 20px;
+	}
+
+	&__section {
+		background: #fff;
+		border: 1px solid var( --kevlo-line-soft );
+		border-radius: var( --kevlo-radius-lg );
+		padding: 16px 20px 20px;
+
+		&.is-dragging {
+			opacity: 0.5;
+		}
+
+		&.is-over {
+			outline: 2px dashed var( --kevlo-blue, #116dff );
+			outline-offset: 2px;
+		}
+	}
+
+	&__head {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		margin-bottom: 14px;
+		flex-wrap: wrap;
+	}
+
+	&__grip {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 32px;
+		height: 32px;
+		border: 0;
+		border-radius: 6px;
+		background: transparent;
+		color: var( --kevlo-text-soft, #50575e );
+		cursor: grab;
+
+		&:hover,
+		&:focus-visible {
+			background: var( --kevlo-bg-soft, #f0f0f1 );
+		}
+
+		&:active {
+			cursor: grabbing;
+		}
+	}
+
+	&__title {
+		margin: 0;
+		font-size: 17px;
+		font-weight: 600;
+	}
+
+	&__moves {
+		display: flex;
+		gap: 2px;
+		opacity: 0;
+		transition: opacity 0.15s;
+	}
+
+	&__section:hover &__moves,
+	&__section:focus-within &__moves {
+		opacity: 1;
+	}
+
+	&__link {
+		margin-left: auto;
+		display: inline-flex;
+		align-items: center;
+		gap: 2px;
+		font-size: 14px;
+		text-decoration: none;
+	}
+
+	&__tiles {
+		display: grid;
+		grid-template-columns: repeat( auto-fill, minmax( 210px, 1fr ) );
+		gap: 12px;
+
+		.kevlo-stat {
+			height: 100%;
+			box-shadow: none;
+		}
+
+		// Tiles here are narrow: the trend line goes under the numbers, not over them.
+		.kevlo-stat .kevlo-sparkline {
+			position: static;
+			width: 100%;
+			height: 28px;
+			margin-top: auto;
+		}
+
+		.kevlo-stat__change {
+			white-space: nowrap;
+		}
+	}
+
+	&__tile {
+		min-width: 0;
+	}
+
+	&__none {
+		margin: 0;
+		color: var( --kevlo-text-soft, #50575e );
+	}
+
+	&__foot {
+		margin: 16px 0 0;
+		color: var( --kevlo-text-soft, #50575e );
+		font-size: 13px;
+	}
+
+	&__picker {
+		display: grid;
+		grid-template-columns: repeat( auto-fill, minmax( 260px, 1fr ) );
+		gap: 20px 28px;
+	}
+
+	&__group {
+		border: 0;
+		margin: 0;
+		padding: 0;
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+
+		legend {
+			font-weight: 600;
+			padding: 0 0 8px;
+		}
+	}
+
+	&__pick small {
+		display: block;
+		margin: 2px 0 0 26px;
+		color: var( --kevlo-text-soft, #50575e );
+	}
+
+}
+
+.kevlo-overview-switches {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+}

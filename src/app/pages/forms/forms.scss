@@ -1,0 +1,537 @@
+.kevlo-forms {
+	&__tab {
+		display: flex;
+		flex-direction: column;
+		gap: 16px;
+		margin-top: 16px;
+	}
+
+	&__bar {
+		display: flex;
+		align-items: flex-start;
+		justify-content: space-between;
+		gap: 16px;
+
+		> .kevlo-grid {
+			flex: 1 1 auto;
+			max-width: 720px;
+		}
+	}
+
+	&__intro {
+		margin: 0;
+		max-width: 720px;
+	}
+}
+
+.kevlo-form-name {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+
+	strong {
+		color: var( --kevlo-ink );
+		font-weight: 600;
+	}
+
+	> span {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 8px;
+	}
+
+	&__warn {
+		display: inline-flex;
+		align-items: center;
+		gap: 4px;
+		font-size: 12px;
+		color: var( --kevlo-amber );
+	}
+}
+
+.kevlo-form-code {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	flex-wrap: wrap;
+	margin: 0;
+
+	code {
+		padding: 3px 8px;
+		border-radius: 6px;
+		background: var( --kevlo-bg );
+		font-size: 12px;
+		white-space: nowrap;
+	}
+}
+
+.kevlo-form-howto {
+	margin: 12px 0 0 18px;
+	padding: 0;
+	list-style: disc;
+	color: var( --kevlo-muted );
+
+	li {
+		margin: 4px 0;
+	}
+}
+
+/* Template picker */
+.kevlo-form-templates {
+	display: grid;
+	grid-template-columns: repeat( auto-fill, minmax( 220px, 1fr ) );
+	gap: 12px;
+
+	&__heading {
+		margin: 18px 0 10px;
+		font-size: 13px;
+		font-weight: 600;
+		color: #475467;
+	}
+
+	&__blank {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 4px;
+		margin: 16px 0 0;
+		color: var( --kevlo-muted );
+	}
+}
+
+.kevlo-form-template {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	padding: 12px;
+	border: 1px solid var( --kevlo-line );
+	border-radius: var( --kevlo-radius-lg );
+	background: var( --kevlo-surface );
+	text-align: left;
+	cursor: pointer;
+	font: inherit;
+	color: inherit;
+	transition: border-color 0.15s ease, box-shadow 0.15s ease;
+
+	&:hover:not( :disabled ),
+	&:focus-visible {
+		border-color: var( --kevlo-blue );
+		box-shadow: var( --kevlo-shadow-sm );
+	}
+
+	&:disabled {
+		cursor: wait;
+		opacity: 0.7;
+	}
+
+	&__thumb {
+		position: relative;
+		display: block;
+		height: 90px;
+		border-radius: 8px;
+		background: repeating-linear-gradient( 180deg, #eef1f4 0 10px, #e3e7ec 10px 14px );
+		overflow: hidden;
+
+		span {
+			position: absolute;
+			background: #fff;
+			border-radius: 6px;
+			box-shadow: 0 4px 12px rgba( 0, 0, 0, 0.15 );
+		}
+
+		&.is-popup span {
+			inset: 18px 30%;
+		}
+
+		&.is-slidein span {
+			right: 10px;
+			bottom: 10px;
+			width: 38%;
+			height: 42%;
+		}
+
+		&.is-bar span {
+			top: 0;
+			left: 0;
+			right: 0;
+			height: 16px;
+			border-radius: 0;
+			background: #111827;
+		}
+
+		&.is-embed span {
+			left: 18%;
+			right: 18%;
+			top: 34px;
+			height: 22px;
+			box-shadow: none;
+			border: 1px solid #cfd6de;
+		}
+	}
+
+	&__text {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 6px;
+
+		strong {
+			color: var( --kevlo-ink );
+		}
+
+		small {
+			color: var( --kevlo-muted );
+			font-size: 12px;
+			line-height: 1.45;
+		}
+	}
+
+	&__busy {
+		position: absolute;
+		inset: 0;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		border-radius: inherit;
+		background: rgba( 255, 255, 255, 0.85 );
+		font-weight: 600;
+	}
+}
+
+/* Editor */
+.kevlo-form-title {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px;
+	margin-top: 8px;
+
+	.kevlo-input {
+		max-width: 360px;
+	}
+}
+
+.kevlo-form-editor {
+	display: grid;
+	grid-template-columns: minmax( 0, 1fr ) minmax( 340px, 0.9fr );
+	gap: 20px;
+	align-items: start;
+
+	&__main {
+		display: flex;
+		flex-direction: column;
+		gap: 16px;
+		min-width: 0;
+	}
+
+	&__side {
+		position: sticky;
+		top: 46px;
+		display: flex;
+		flex-direction: column;
+		gap: 12px;
+		min-width: 0;
+	}
+
+	.kevlo-card__body {
+		display: flex;
+		flex-direction: column;
+		gap: 14px;
+	}
+
+	@media ( max-width: 1100px ) {
+		grid-template-columns: minmax( 0, 1fr );
+
+		&__side {
+			position: static;
+		}
+	}
+}
+
+.kevlo-field-list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	border: 1px solid var( --kevlo-line-soft );
+	border-radius: var( --kevlo-radius );
+
+	&:empty {
+		display: none;
+	}
+}
+
+.kevlo-field-row {
+	border-bottom: 1px solid var( --kevlo-line-soft );
+
+	&:last-child {
+		border-bottom: 0;
+	}
+
+	&.is-open {
+		background: var( --kevlo-bg );
+	}
+
+	&__head {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		padding: 4px 8px 4px 4px;
+	}
+
+	&__toggle {
+		display: flex;
+		flex: 1 1 auto;
+		align-items: center;
+		gap: 8px;
+		min-width: 0;
+		padding: 8px;
+		border: 0;
+		background: none;
+		text-align: left;
+		cursor: pointer;
+		font: inherit;
+		color: inherit;
+	}
+
+	&__label {
+		display: flex;
+		flex-direction: column;
+		min-width: 0;
+
+		strong {
+			color: var( --kevlo-ink );
+			font-weight: 600;
+			white-space: nowrap;
+			overflow: hidden;
+			text-overflow: ellipsis;
+		}
+
+		small {
+			color: var( --kevlo-muted );
+			font-size: 12px;
+		}
+	}
+
+	&__tools {
+		display: flex;
+		gap: 2px;
+		flex: 0 0 auto;
+	}
+
+	&__body {
+		display: flex;
+		flex-direction: column;
+		gap: 12px;
+		padding: 4px 16px 16px 36px;
+	}
+
+	&__note {
+		margin: 0;
+		font-size: 12px;
+		color: #667085;
+	}
+}
+
+.kevlo-field-logic {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	padding-top: 12px;
+	border-top: 1px solid #eaecf0;
+
+	&__rule {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+
+		> * {
+			flex: 1 1 140px;
+			min-width: 0;
+		}
+
+		// The question it depends on gets a line of its own, so its full
+		// label shows; "is" and the answer sit side by side below it.
+		> :first-child {
+			flex-basis: 100%;
+		}
+	}
+
+	&.is-locked {
+		flex-direction: row;
+		align-items: center;
+		gap: 8px;
+		width: 100%;
+		padding: 12px 0 0;
+		border: 0;
+		border-top: 1px solid #eaecf0;
+		background: none;
+		color: #475467;
+		font: inherit;
+		font-size: 13px;
+		text-align: left;
+		cursor: pointer;
+
+		&:hover {
+			color: #1d2939;
+		}
+	}
+}
+
+.kevlo-form-colors {
+	display: grid;
+	grid-template-columns: repeat( 2, minmax( 0, 1fr ) );
+	gap: 12px;
+}
+
+.kevlo-form-sizes {
+	display: grid;
+	grid-template-columns: repeat( 2, minmax( 0, 1fr ) );
+	gap: 12px;
+}
+
+.kevlo-color-field {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+
+	input[type='color'] {
+		flex: 0 0 auto;
+		width: 40px;
+		height: 36px;
+		padding: 2px;
+		border: 1px solid var( --kevlo-line );
+		border-radius: 6px;
+		background: #fff;
+		cursor: pointer;
+	}
+
+	.kevlo-input {
+		max-width: 110px;
+		font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+	}
+}
+
+.kevlo-form-preview {
+	&__stage {
+		display: flex;
+		justify-content: center;
+		padding: 0;
+		border-radius: 8px;
+		background: #f6f7f9;
+
+		iframe {
+			display: block;
+			width: 100%;
+			height: 520px;
+			border: 0;
+			border-radius: 8px;
+			background: #eef1f4;
+		}
+
+		&.is-mobile iframe {
+			width: 375px;
+			max-width: 100%;
+			height: 640px;
+		}
+	}
+
+	&__note {
+		margin: 8px 0 0;
+		font-size: 12px;
+	}
+}
+
+.kevlo-problems {
+	margin: 4px 0 0 18px;
+	padding: 0;
+	list-style: disc;
+}
+
+/* Entries */
+.kevlo-entry-sub {
+	display: block;
+	color: var( --kevlo-muted );
+	font-size: 12px;
+}
+
+.kevlo-entry-answers {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 16px;
+	margin: 0;
+
+	div {
+		display: flex;
+		gap: 4px;
+		max-width: 100%;
+	}
+
+	dt {
+		color: var( --kevlo-muted );
+	}
+
+	dd {
+		margin: 0;
+		color: var( --kevlo-ink );
+		white-space: pre-line;
+		overflow-wrap: anywhere;
+	}
+}
+
+/* Connections */
+.kevlo-connections__empty {
+	margin: 0;
+	padding: 16px 24px;
+}
+
+.kevlo-mapping {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+
+	h3 {
+		margin: 8px 0 0;
+		font-size: 14px;
+		color: var( --kevlo-ink );
+	}
+
+	&__table {
+		width: 100%;
+		border-collapse: collapse;
+
+		th,
+		td {
+			padding: 6px 0;
+			vertical-align: middle;
+			border-bottom: 1px solid var( --kevlo-line-soft );
+		}
+
+		th {
+			width: 45%;
+			padding-right: 12px;
+			text-align: left;
+			font-weight: 600;
+			color: var( --kevlo-ink );
+
+			small {
+				display: block;
+				font-weight: 400;
+				color: var( --kevlo-muted );
+			}
+		}
+	}
+}
+
+@media ( max-width: 782px ) {
+	.kevlo-forms__bar {
+		flex-direction: column;
+		align-items: stretch;
+	}
+
+	.kevlo-form-colors,
+	.kevlo-form-sizes {
+		grid-template-columns: minmax( 0, 1fr );
+	}
+}

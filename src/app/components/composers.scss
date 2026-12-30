@@ -1,0 +1,233 @@
+/* Message composers (Composers.js). Uses the tokens from styles/main.scss. */
+
+.kevlo-merge-menu {
+	flex-shrink: 0;
+	height: 36px;
+	padding: 0 12px;
+	border: 1px solid var( --kevlo-line );
+	border-radius: 18px;
+	background: #fff;
+	color: var( --kevlo-blue );
+	font-size: 12px;
+	font-weight: 500;
+	font-family: var( --kevlo-font );
+	cursor: pointer;
+	white-space: nowrap;
+
+	&:hover {
+		background: var( --kevlo-blue-50 );
+		border-color: var( --kevlo-blue-100 );
+	}
+
+	&:focus-visible {
+		outline: 2px solid var( --kevlo-blue );
+		outline-offset: 2px;
+	}
+}
+
+.kevlo-composer {
+	display: grid;
+	grid-template-columns: minmax( 0, 1fr ) minmax( 0, 1fr );
+	gap: 24px;
+	align-items: start;
+
+	&__line {
+		display: flex;
+		gap: 8px;
+		align-items: center;
+
+		> .kevlo-input,
+		> .kevlo-select {
+			flex: 1;
+			min-width: 0;
+		}
+	}
+
+	&__hint {
+		display: grid;
+		grid-template-columns: 16px 1fr;
+		gap: 2px 6px;
+		align-items: start;
+		margin-top: -6px;
+		color: var( --kevlo-muted );
+		font-size: 12px;
+
+		.kevlo-icon {
+			margin-top: 2px;
+		}
+
+		.kevlo-button {
+			grid-column: 2;
+			justify-self: start;
+		}
+
+		code {
+			background: var( --kevlo-line-soft );
+			padding: 1px 6px;
+			border-radius: 4px;
+			font-size: 11px;
+			color: var( --kevlo-ink );
+		}
+	}
+
+	&__preview {
+		position: sticky;
+		top: 0;
+		background: #f7f9fb;
+		border: 1px solid var( --kevlo-line-soft );
+		border-radius: var( --kevlo-radius-lg );
+		padding: 14px;
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+	}
+
+	&__preview-bar {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+
+		strong {
+			color: var( --kevlo-ink );
+			font-size: 13px;
+		}
+
+		.kevlo-segmented {
+			margin-left: auto;
+		}
+	}
+
+	&__updating {
+		font-size: 12px;
+		color: var( --kevlo-muted );
+	}
+
+	&__inbox {
+		display: flex;
+		flex-direction: column;
+		background: #fff;
+		border-radius: var( --kevlo-radius );
+		padding: 10px 12px;
+		border: 1px solid var( --kevlo-line-soft );
+		min-width: 0;
+
+		&-subject {
+			font-weight: 600;
+			color: var( --kevlo-ink );
+			white-space: nowrap;
+			overflow: hidden;
+			text-overflow: ellipsis;
+		}
+
+		&-pre {
+			font-size: 12px;
+			color: var( --kevlo-muted );
+			white-space: nowrap;
+			overflow: hidden;
+			text-overflow: ellipsis;
+		}
+	}
+
+	&__frame {
+		background: #fff;
+		border-radius: var( --kevlo-radius );
+		border: 1px solid var( --kevlo-line-soft );
+		overflow: hidden;
+		margin: 0 auto;
+		width: 100%;
+		transition: width 0.2s;
+
+		&.is-mobile {
+			width: 375px;
+			max-width: 100%;
+		}
+
+		iframe {
+			display: block;
+			width: 100%;
+			height: 520px;
+			border: 0;
+		}
+
+		&-loading {
+			display: flex;
+			flex-direction: column;
+			gap: 10px;
+			padding: 24px;
+			height: 520px;
+		}
+	}
+
+	&__sample {
+		margin: 0;
+		font-size: 12px;
+		color: var( --kevlo-muted );
+		text-align: center;
+	}
+}
+
+@media ( max-width: 1100px ) {
+	.kevlo-composer {
+		grid-template-columns: minmax( 0, 1fr );
+
+		&__preview {
+			position: static;
+		}
+	}
+}
+
+.kevlo-phone-preview {
+	margin-top: 12px;
+	padding: 16px;
+	background: #f7f9fb;
+	border-radius: var( --kevlo-radius-lg );
+	display: flex;
+
+	&__bubble {
+		max-width: 80%;
+		background: #e9e9eb;
+		color: #111;
+		padding: 10px 14px;
+		border-radius: 18px 18px 18px 4px;
+		font-size: 14px;
+		line-height: 1.4;
+		white-space: pre-wrap;
+		word-break: break-word;
+	}
+}
+
+.kevlo-wa-preview {
+	background: #e5ddd5;
+	border-radius: var( --kevlo-radius-lg );
+	padding: 16px;
+	margin-bottom: 16px;
+}
+
+.kevlo-wa-body {
+	margin: 0;
+	max-width: 85%;
+	background: #fff;
+	border-radius: 0 10px 10px 10px;
+	padding: 10px 12px;
+	font-size: 14px;
+	white-space: pre-wrap;
+	color: #111;
+	box-shadow: var( --kevlo-shadow-sm );
+
+	mark {
+		background: #dcf8c6;
+		color: #075e54;
+		border-radius: 4px;
+		padding: 0 3px;
+		font-weight: 600;
+	}
+}
+
+.kevlo-wa-vars .kevlo-field.is-inline .kevlo-field__label {
+	min-width: 48px;
+	font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.kevlo-wa-vars .kevlo-field__control {
+	flex: 1;
+}

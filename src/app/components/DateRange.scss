@@ -1,0 +1,164 @@
+.kevlo-daterange {
+	position: relative;
+	display: inline-flex;
+
+	&__toggle {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		min-height: 40px;
+		padding: 0 14px;
+		border: 1px solid var( --kevlo-line );
+		border-radius: var( --kevlo-radius );
+		background: #fff;
+		color: var( --kevlo-ink );
+		font: inherit;
+		font-size: 14px;
+		white-space: nowrap;
+		cursor: pointer;
+
+		&:hover,
+		&.is-open {
+			border-color: var( --kevlo-blue );
+		}
+
+		&:focus-visible {
+			outline: 2px solid var( --kevlo-blue );
+			outline-offset: 2px;
+		}
+	}
+
+	&__caret {
+		width: 7px;
+		height: 7px;
+		margin: -3px 0 0 4px;
+		border-right: 1.5px solid currentColor;
+		border-bottom: 1.5px solid currentColor;
+		transform: rotate( 45deg );
+		opacity: 0.6;
+		transition: transform 0.15s ease;
+	}
+
+	&__toggle.is-open &__caret {
+		margin-top: 3px;
+		transform: rotate( -135deg );
+	}
+
+	&__popover {
+		position: absolute;
+		top: calc( 100% + 6px );
+		right: 0;
+		z-index: 50;
+		width: 340px;
+		max-width: calc( 100vw - 32px );
+		overflow: hidden;
+		background: #fff;
+		border: 1px solid var( --kevlo-line-soft );
+		border-radius: var( --kevlo-radius-lg );
+		box-shadow: var( --kevlo-shadow-lg );
+	}
+
+	&__title {
+		margin: 0;
+		padding: 12px 16px;
+		text-align: center;
+		font-size: 13px;
+		font-weight: 600;
+		color: var( --kevlo-muted );
+		border-bottom: 1px solid var( --kevlo-line-soft );
+	}
+
+	&__modes {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		background: var( --kevlo-blue-50 );
+
+		button {
+			padding: 11px 0;
+			border: 0;
+			border-bottom: 2px solid transparent;
+			background: none;
+			font: inherit;
+			font-size: 14px;
+			color: var( --kevlo-ink );
+			cursor: pointer;
+
+			&.is-active {
+				border-bottom-color: var( --kevlo-blue );
+				color: var( --kevlo-blue );
+				font-weight: 600;
+			}
+		}
+	}
+
+	&__presets {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 6px;
+		padding: 12px;
+
+		button {
+			padding: 10px 8px;
+			border: 1px solid transparent;
+			border-radius: var( --kevlo-radius );
+			background: none;
+			font: inherit;
+			font-size: 13px;
+			color: var( --kevlo-ink );
+			cursor: pointer;
+
+			&:hover {
+				background: var( --kevlo-blue-50 );
+			}
+
+			&.is-active {
+				border-color: var( --kevlo-blue );
+				background: var( --kevlo-blue-50 );
+				color: var( --kevlo-blue );
+				font-weight: 600;
+			}
+		}
+	}
+
+	&__custom {
+		display: flex;
+		flex-direction: column;
+		gap: 12px;
+		padding: 16px;
+
+		label {
+			display: flex;
+			flex-direction: column;
+			gap: 4px;
+			font-size: 13px;
+			color: var( --kevlo-muted );
+		}
+	}
+
+	&__footer {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 12px;
+		padding: 12px 16px;
+		border-top: 1px solid var( --kevlo-line-soft );
+	}
+
+	&__span {
+		font-size: 12px;
+		color: var( --kevlo-muted );
+	}
+}
+
+@media ( max-width: 600px ) {
+	.kevlo-daterange__popover {
+		right: auto;
+		left: 0;
+	}
+}
+
+@media ( prefers-reduced-motion: reduce ) {
+	.kevlo-daterange__caret {
+		transition: none;
+	}
+}

@@ -1,0 +1,2569 @@
+/**
+ * Kevlo admin app styles. Wix-inspired: generous whitespace, soft cards,
+ * pill buttons, one strong blue.
+ *
+ * Page-specific styles live next to each page as style.scss and should only
+ * use the tokens defined here.
+ */
+
+:root {
+	--kevlo-blue: #116dff;
+	--kevlo-blue-600: #0f62e6;
+	--kevlo-blue-700: #0d4fbf;
+	--kevlo-blue-50: #eef4ff;
+	--kevlo-blue-100: #dbe7ff;
+	--kevlo-ink: #162d3d;
+	--kevlo-text: #32536a;
+	--kevlo-muted: #7a92a5;
+	--kevlo-line: #dfe5eb;
+	--kevlo-line-soft: #edf1f4;
+	--kevlo-bg: #f0f4f7;
+	--kevlo-surface: #ffffff;
+	--kevlo-green: #25b866;
+	--kevlo-green-50: #e8f8ef;
+	--kevlo-amber: #f5a623;
+	--kevlo-amber-50: #fff6e5;
+	--kevlo-red: #e5484d;
+	--kevlo-red-50: #fdecec;
+	--kevlo-purple: #6b46ff;
+	--kevlo-purple-50: #f0ecff;
+	--kevlo-radius: 8px;
+	--kevlo-radius-lg: 12px;
+	--kevlo-shadow-sm: 0 1px 2px rgba( 22, 45, 61, 0.06 );
+	--kevlo-shadow: 0 2px 8px rgba( 22, 45, 61, 0.08 );
+	--kevlo-shadow-lg: 0 12px 40px rgba( 22, 45, 61, 0.18 );
+	--kevlo-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* Let the app own the page background. */
+.kevlo-app-screen #wpcontent {
+	padding-left: 0;
+	background: var( --kevlo-bg );
+}
+
+.kevlo-app-screen #wpbody-content {
+	padding-bottom: 40px;
+}
+
+.kevlo-app-screen .notice:not( .kevlo-keep ),
+.kevlo-app-screen .update-nag {
+	display: none;
+}
+
+.kevlo-root,
+.kevlo-root * {
+	box-sizing: border-box;
+}
+
+.kevlo-root {
+	font-family: var( --kevlo-font );
+	color: var( --kevlo-text );
+	font-size: 14px;
+	line-height: 1.5;
+	-webkit-font-smoothing: antialiased;
+
+	h1,
+	h2,
+	h3,
+	h4 {
+		color: var( --kevlo-ink );
+		font-family: var( --kevlo-font );
+	}
+
+	a {
+		color: var( --kevlo-blue );
+	}
+}
+
+/* ------------------------------------------------------------------ Layout */
+
+.kevlo-page {
+	max-width: 1280px;
+	margin: 0 auto;
+	padding: 28px 32px;
+
+	&.is-wide {
+		max-width: none;
+	}
+}
+
+.kevlo-page-header {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 24px;
+	margin-bottom: 24px;
+
+	&__back {
+		display: inline-flex;
+		align-items: center;
+		gap: 2px;
+		background: none;
+		border: 0;
+		padding: 0;
+		margin: 0 0 6px -4px;
+		color: var( --kevlo-blue );
+		cursor: pointer;
+		font-size: 13px;
+	}
+
+	&__title {
+		margin: 0;
+		font-size: 26px;
+		font-weight: 700;
+		line-height: 1.25;
+	}
+
+	&__subtitle {
+		margin: 6px 0 0;
+		color: var( --kevlo-muted );
+		font-size: 14px;
+		max-width: 720px;
+	}
+
+	&__actions {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		flex-shrink: 0;
+	}
+}
+
+.kevlo-card {
+	background: var( --kevlo-surface );
+	border-radius: var( --kevlo-radius-lg );
+	box-shadow: var( --kevlo-shadow-sm );
+	border: 1px solid var( --kevlo-line-soft );
+	min-width: 0;
+
+	&.is-padded .kevlo-card__body {
+		padding: 20px 24px 24px;
+	}
+
+	&__header {
+		display: flex;
+		justify-content: space-between;
+		align-items: flex-start;
+		gap: 16px;
+		padding: 18px 24px 0;
+	}
+
+	&:not( .is-padded ) &__header {
+		padding-bottom: 14px;
+		border-bottom: 1px solid var( --kevlo-line-soft );
+	}
+
+	&__title {
+		margin: 0;
+		font-size: 16px;
+		font-weight: 600;
+	}
+
+	&__subtitle {
+		margin: 4px 0 0;
+		color: var( --kevlo-muted );
+		font-size: 13px;
+	}
+
+	&__actions {
+		display: flex;
+		gap: 8px;
+		align-items: center;
+	}
+
+	&__footer {
+		border-top: 1px solid var( --kevlo-line-soft );
+		padding: 14px 24px;
+		display: flex;
+		justify-content: flex-end;
+		gap: 8px;
+	}
+
+	& + & {
+		margin-top: 16px;
+	}
+
+	.kevlo-grid > & + & {
+		margin-top: 0;
+	}
+}
+
+.kevlo-grid {
+	display: grid;
+	grid-template-columns: repeat( var( --kevlo-cols ), minmax( 0, 1fr ) );
+	gap: var( --kevlo-gap );
+
+	& + .kevlo-card,
+	& + .kevlo-grid,
+	.kevlo-card + & {
+		margin-top: var( --kevlo-gap );
+	}
+}
+
+.kevlo-row {
+	display: flex;
+}
+
+@media ( max-width: 1100px ) {
+	.kevlo-grid {
+		grid-template-columns: repeat( min( 2, var( --kevlo-cols ) ), minmax( 0, 1fr ) );
+	}
+}
+
+@media ( max-width: 782px ) {
+	.kevlo-page {
+		padding: 20px 16px;
+	}
+
+	.kevlo-page-header {
+		flex-direction: column;
+	}
+
+	.kevlo-grid {
+		grid-template-columns: minmax( 0, 1fr );
+	}
+}
+
+.kevlo-empty-state {
+	text-align: center;
+	padding: 48px 24px;
+
+	&__icon {
+		width: 64px;
+		height: 64px;
+		margin: 0 auto 16px;
+		border-radius: 50%;
+		background: var( --kevlo-blue-50 );
+		color: var( --kevlo-blue );
+		display: flex;
+		align-items: center;
+		justify-content: center;
+	}
+
+	h3 {
+		margin: 0 0 6px;
+		font-size: 17px;
+	}
+
+	p {
+		margin: 0 auto;
+		max-width: 440px;
+		color: var( --kevlo-muted );
+	}
+
+	&__action {
+		margin-top: 20px;
+	}
+}
+
+.kevlo-help {
+	display: flex;
+	gap: 6px;
+	align-items: flex-start;
+	margin: 6px 0 0;
+	color: var( --kevlo-muted );
+	font-size: 12px;
+
+	.kevlo-icon {
+		margin-top: 2px;
+		flex-shrink: 0;
+	}
+}
+
+.kevlo-callout {
+	display: flex;
+	gap: 12px;
+	align-items: flex-start;
+	padding: 12px 16px;
+	border-radius: var( --kevlo-radius );
+	font-size: 13px;
+
+	> .kevlo-icon {
+		flex-shrink: 0;
+		margin-top: 1px;
+	}
+
+	&__body {
+		flex: 1;
+
+		strong {
+			display: block;
+			color: var( --kevlo-ink );
+			margin-bottom: 2px;
+		}
+	}
+
+	&.is-info {
+		background: var( --kevlo-blue-50 );
+		color: var( --kevlo-blue-700 );
+	}
+
+	&.is-success {
+		background: var( --kevlo-green-50 );
+		color: #17804a;
+	}
+
+	&.is-warning {
+		background: var( --kevlo-amber-50 );
+		color: #8a5a00;
+	}
+
+	&.is-error {
+		background: var( --kevlo-red-50 );
+		color: #b42328;
+	}
+}
+
+/* ----------------------------------------------------------------- Buttons */
+
+.kevlo-button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	border-radius: 18px;
+	border: 1px solid transparent;
+	padding: 0 18px;
+	height: 36px;
+	font-size: 14px;
+	font-weight: 500;
+	font-family: var( --kevlo-font );
+	line-height: 1;
+	cursor: pointer;
+	white-space: nowrap;
+	text-decoration: none;
+	transition: background-color 0.15s, border-color 0.15s, color 0.15s, box-shadow 0.15s;
+
+	&:focus-visible {
+		outline: 2px solid var( --kevlo-blue );
+		outline-offset: 2px;
+	}
+
+	&:disabled {
+		opacity: 0.5;
+		cursor: default;
+	}
+
+	&.is-sm {
+		height: 30px;
+		padding: 0 14px;
+		font-size: 13px;
+	}
+
+	&.is-lg {
+		height: 42px;
+		padding: 0 24px;
+		font-size: 15px;
+		border-radius: 21px;
+	}
+
+	&.is-primary {
+		background: var( --kevlo-blue );
+		color: #fff;
+
+		&:hover:not( :disabled ) {
+			background: var( --kevlo-blue-600 );
+			color: #fff;
+		}
+	}
+
+	&.is-secondary {
+		background: #fff;
+		border-color: var( --kevlo-blue );
+		color: var( --kevlo-blue );
+
+		&:hover:not( :disabled ) {
+			background: var( --kevlo-blue-50 );
+		}
+	}
+
+	&.is-ghost {
+		background: transparent;
+		color: var( --kevlo-blue );
+
+		&:hover:not( :disabled ) {
+			background: var( --kevlo-blue-50 );
+		}
+	}
+
+	&.is-danger {
+		background: var( --kevlo-red );
+		color: #fff;
+
+		&:hover:not( :disabled ) {
+			background: #cf3a3f;
+		}
+	}
+
+	&.is-link {
+		background: none;
+		padding: 0;
+		height: auto;
+		color: var( --kevlo-blue );
+
+		&:hover {
+			text-decoration: underline;
+		}
+	}
+
+	&__spinner {
+		width: 14px;
+		height: 14px;
+		border: 2px solid currentColor;
+		border-right-color: transparent;
+		border-radius: 50%;
+		animation: kevlo-spin 0.7s linear infinite;
+	}
+}
+
+.kevlo-icon-button {
+	width: 32px;
+	height: 32px;
+	border-radius: 50%;
+	border: 0;
+	background: transparent;
+	color: var( --kevlo-muted );
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+
+	&:hover {
+		background: var( --kevlo-blue-50 );
+		color: var( --kevlo-blue );
+	}
+
+	// "More actions" (⋯) menus: a visible circle so they aren't missed.
+	&:has( .kevlo-icon--more ) {
+		background: #eef2f6;
+		border: 1px solid #dde3ea;
+		color: var( --kevlo-text );
+
+		&:hover,
+		&[aria-expanded="true"] {
+			background: var( --kevlo-blue-50 );
+			border-color: var( --kevlo-blue );
+			color: var( --kevlo-blue );
+		}
+	}
+}
+
+.kevlo-icon {
+	flex-shrink: 0;
+
+	&.is-flipped {
+		transform: rotate( 180deg );
+	}
+}
+
+/* ------------------------------------------------------------------ Badges */
+
+.kevlo-badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 2px 10px;
+	border-radius: 12px;
+	font-size: 12px;
+	font-weight: 500;
+	white-space: nowrap;
+	background: var( --kevlo-line-soft );
+	color: var( --kevlo-text );
+
+	&__dot {
+		width: 6px;
+		height: 6px;
+		border-radius: 50%;
+		background: currentColor;
+	}
+
+	&.is-blue {
+		background: var( --kevlo-blue-50 );
+		color: var( --kevlo-blue-700 );
+	}
+
+	&.is-green {
+		background: var( --kevlo-green-50 );
+		color: #17804a;
+	}
+
+	&.is-amber {
+		background: var( --kevlo-amber-50 );
+		color: #8a5a00;
+	}
+
+	&.is-red {
+		background: var( --kevlo-red-50 );
+		color: #b42328;
+	}
+
+	&.is-purple {
+		background: var( --kevlo-purple-50 );
+		color: #4c2fd1;
+	}
+}
+
+.kevlo-tag {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	padding: 2px 10px;
+	border-radius: 12px;
+	font-size: 12px;
+	background: color-mix( in srgb, var( --kevlo-tag ) 12%, #fff );
+	color: color-mix( in srgb, var( --kevlo-tag ) 80%, #000 );
+	border: 1px solid color-mix( in srgb, var( --kevlo-tag ) 25%, #fff );
+
+	button {
+		display: inline-flex;
+		background: none;
+		border: 0;
+		padding: 0;
+		color: inherit;
+		cursor: pointer;
+		opacity: 0.7;
+
+		&:hover {
+			opacity: 1;
+		}
+	}
+}
+
+.kevlo-channel-badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	font-size: 12px;
+	color: var( --kevlo-chan );
+	text-transform: capitalize;
+}
+
+.kevlo-avatar {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: 50%;
+	background: linear-gradient( 135deg, #6b46ff, #116dff );
+	color: #fff;
+	font-weight: 600;
+	flex-shrink: 0;
+	overflow: hidden;
+
+	img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+}
+
+/* ------------------------------------------------------------------- Forms */
+
+.kevlo-field {
+	margin-bottom: 18px;
+
+	&__label {
+		display: block;
+		font-size: 13px;
+		font-weight: 500;
+		color: var( --kevlo-ink );
+		margin-bottom: 6px;
+	}
+
+	&__required {
+		color: var( --kevlo-red );
+		margin-left: 2px;
+	}
+
+	&__help {
+		margin: 6px 0 0;
+		color: var( --kevlo-muted );
+		font-size: 12px;
+	}
+
+	&__error {
+		margin: 6px 0 0;
+		color: var( --kevlo-red );
+		font-size: 12px;
+	}
+
+	&.is-inline {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+
+		.kevlo-field__label {
+			margin: 0;
+			min-width: 140px;
+		}
+	}
+
+	&.has-error .kevlo-input {
+		border-color: var( --kevlo-red );
+	}
+}
+
+.kevlo-root .kevlo-input,
+.kevlo-input {
+	width: 100%;
+	min-height: 36px;
+	border: 1px solid var( --kevlo-line );
+	border-radius: var( --kevlo-radius );
+	padding: 7px 12px;
+	font-size: 14px;
+	font-family: var( --kevlo-font );
+	color: var( --kevlo-ink );
+	background: #fff;
+	box-shadow: none;
+	transition: border-color 0.15s, box-shadow 0.15s;
+
+	&:hover {
+		border-color: #b9c6d2;
+	}
+
+	&:focus {
+		outline: none;
+		border-color: var( --kevlo-blue );
+		box-shadow: 0 0 0 3px var( --kevlo-blue-100 );
+	}
+
+	&::placeholder {
+		color: #a6b6c4;
+	}
+}
+
+.kevlo-root .kevlo-select {
+	max-width: none;
+	padding-right: 32px;
+	// WordPress gives admin selects a 38px line-height, which made them
+	// 54px tall next to 36px text boxes.
+	line-height: 20px;
+}
+
+.kevlo-textarea {
+	resize: vertical;
+	line-height: 1.5;
+}
+
+.kevlo-input-affix {
+	display: flex;
+	align-items: stretch;
+
+	.kevlo-input {
+		flex: 1;
+		min-width: 0;
+	}
+
+	&__text {
+		display: flex;
+		align-items: center;
+		padding: 0 10px;
+		background: var( --kevlo-line-soft );
+		border: 1px solid var( --kevlo-line );
+		color: var( --kevlo-muted );
+		font-size: 13px;
+		white-space: nowrap;
+
+		&:first-child {
+			border-right: 0;
+			border-radius: var( --kevlo-radius ) 0 0 var( --kevlo-radius );
+
+			+ .kevlo-input {
+				border-top-left-radius: 0;
+				border-bottom-left-radius: 0;
+			}
+		}
+
+		&:last-child {
+			border-left: 0;
+			border-radius: 0 var( --kevlo-radius ) var( --kevlo-radius ) 0;
+		}
+	}
+
+	.kevlo-input:not( :last-child ) {
+		border-top-right-radius: 0;
+		border-bottom-right-radius: 0;
+	}
+}
+
+.kevlo-toggle-field {
+	display: flex;
+	align-items: flex-start;
+	gap: 12px;
+	cursor: pointer;
+
+	&.is-disabled {
+		opacity: 0.55;
+		cursor: default;
+	}
+
+	&__text {
+		display: flex;
+		flex-direction: column;
+		color: var( --kevlo-ink );
+
+		small {
+			color: var( --kevlo-muted );
+			font-size: 12px;
+		}
+	}
+}
+
+.kevlo-switch {
+	position: relative;
+	display: inline-flex;
+	flex-shrink: 0;
+
+	input {
+		position: absolute;
+		opacity: 0;
+		width: 100%;
+		height: 100%;
+		margin: 0;
+		cursor: inherit;
+	}
+
+	&__track {
+		width: 38px;
+		height: 22px;
+		border-radius: 11px;
+		background: #c4cfd9;
+		position: relative;
+		transition: background-color 0.15s;
+
+		&::after {
+			content: "";
+			position: absolute;
+			top: 3px;
+			left: 3px;
+			width: 16px;
+			height: 16px;
+			border-radius: 50%;
+			background: #fff;
+			box-shadow: var( --kevlo-shadow-sm );
+			transition: transform 0.15s;
+		}
+	}
+
+	input:checked + &__track {
+		background: var( --kevlo-blue );
+
+		&::after {
+			transform: translateX( 16px );
+		}
+	}
+
+	input:focus-visible + &__track {
+		outline: 2px solid var( --kevlo-blue );
+		outline-offset: 2px;
+	}
+}
+
+.kevlo-checkbox {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	cursor: pointer;
+
+	input {
+		margin: 0;
+	}
+}
+
+.kevlo-choice-cards {
+	display: grid;
+	grid-template-columns: repeat( var( --kevlo-cols ), minmax( 0, 1fr ) );
+	gap: 10px;
+}
+
+.kevlo-choice-card {
+	display: flex;
+	gap: 12px;
+	align-items: flex-start;
+	text-align: left;
+	padding: 14px 16px;
+	border: 1px solid var( --kevlo-line );
+	border-radius: var( --kevlo-radius );
+	background: #fff;
+	cursor: pointer;
+	font-family: var( --kevlo-font );
+	transition: border-color 0.15s, box-shadow 0.15s, background-color 0.15s;
+
+	&:hover {
+		border-color: #b9c6d2;
+	}
+
+	&.is-selected {
+		border-color: var( --kevlo-blue );
+		background: var( --kevlo-blue-50 );
+		box-shadow: 0 0 0 1px var( --kevlo-blue );
+	}
+
+	&__radio {
+		width: 18px;
+		height: 18px;
+		border-radius: 50%;
+		border: 2px solid #b9c6d2;
+		flex-shrink: 0;
+		margin-top: 1px;
+		position: relative;
+	}
+
+	&.is-selected &__radio {
+		border-color: var( --kevlo-blue );
+
+		&::after {
+			content: "";
+			position: absolute;
+			inset: 3px;
+			border-radius: 50%;
+			background: var( --kevlo-blue );
+		}
+	}
+
+	&__text {
+		display: flex;
+		flex-direction: column;
+		gap: 2px;
+
+		strong {
+			display: inline-flex;
+			align-items: center;
+			gap: 8px;
+			color: var( --kevlo-ink );
+			font-size: 14px;
+		}
+
+		> span {
+			color: var( --kevlo-muted );
+			font-size: 13px;
+		}
+	}
+}
+
+.kevlo-search-input {
+	position: relative;
+	display: flex;
+	align-items: center;
+
+	svg {
+		position: absolute;
+		left: 12px;
+		color: var( --kevlo-muted );
+		pointer-events: none;
+	}
+
+	input {
+		width: 100%;
+		height: 36px;
+		border: 1px solid var( --kevlo-line );
+		border-radius: 18px;
+		padding: 0 14px 0 36px;
+		font-size: 14px;
+		background: #fff;
+
+		&:focus {
+			outline: none;
+			border-color: var( --kevlo-blue );
+			box-shadow: 0 0 0 3px var( --kevlo-blue-100 );
+		}
+	}
+}
+
+/* ------------------------------------------------------------------- Table */
+
+.kevlo-table-wrap {
+	overflow-x: auto;
+}
+
+.kevlo-table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 14px;
+
+	th {
+		text-align: left;
+		font-weight: 500;
+		font-size: 12px;
+		color: var( --kevlo-muted );
+		text-transform: uppercase;
+		letter-spacing: 0.03em;
+		padding: 12px 16px;
+		border-bottom: 1px solid var( --kevlo-line );
+		white-space: nowrap;
+		background: #fafbfc;
+	}
+
+	td {
+		padding: 14px 16px;
+		border-bottom: 1px solid var( --kevlo-line-soft );
+		vertical-align: middle;
+		color: var( --kevlo-ink );
+	}
+
+	tbody tr:last-child td {
+		border-bottom: 0;
+	}
+
+	&.is-clickable tbody tr {
+		cursor: pointer;
+
+		&:hover {
+			background: #f7f9fb;
+		}
+
+		&:focus-visible {
+			outline: 2px solid var( --kevlo-blue );
+			outline-offset: -2px;
+		}
+	}
+
+	tr.is-selected {
+		background: var( --kevlo-blue-50 );
+	}
+
+	&__check {
+		width: 40px;
+	}
+
+	&__sort {
+		display: inline-flex;
+		align-items: center;
+		gap: 4px;
+		background: none;
+		border: 0;
+		padding: 0;
+		font: inherit;
+		color: inherit;
+		text-transform: inherit;
+		letter-spacing: inherit;
+		cursor: pointer;
+
+		.kevlo-icon {
+			opacity: 0.3;
+		}
+
+		&.is-active {
+			color: var( --kevlo-ink );
+
+			.kevlo-icon {
+				opacity: 1;
+			}
+		}
+	}
+
+	&__empty {
+		padding: 8px;
+	}
+}
+
+.kevlo-pagination {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: 12px 16px;
+	border-top: 1px solid var( --kevlo-line-soft );
+	font-size: 13px;
+	color: var( --kevlo-muted );
+
+	&__buttons {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+
+		button {
+			display: inline-flex;
+			width: 30px;
+			height: 30px;
+			border-radius: 50%;
+			border: 1px solid var( --kevlo-line );
+			background: #fff;
+			align-items: center;
+			justify-content: center;
+			cursor: pointer;
+			color: var( --kevlo-text );
+
+			&:disabled {
+				opacity: 0.4;
+				cursor: default;
+			}
+		}
+	}
+}
+
+/* ---------------------------------------------------------------- Overlays */
+
+.kevlo-modal,
+.kevlo-drawer {
+	position: fixed;
+	inset: 0;
+	z-index: 100050;
+}
+
+.kevlo-modal {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 24px;
+}
+
+.kevlo-modal__backdrop,
+.kevlo-drawer__backdrop {
+	position: absolute;
+	inset: 0;
+	background: rgba( 22, 45, 61, 0.5 );
+	animation: kevlo-fade 0.15s ease-out;
+}
+
+.kevlo-modal__panel {
+	position: relative;
+	background: #fff;
+	border-radius: var( --kevlo-radius-lg );
+	box-shadow: var( --kevlo-shadow-lg );
+	width: 100%;
+	max-height: calc( 100vh - 48px );
+	display: flex;
+	flex-direction: column;
+	animation: kevlo-pop 0.18s ease-out;
+
+	&.is-sm {
+		max-width: 420px;
+	}
+
+	&.is-md {
+		max-width: 560px;
+	}
+
+	&.is-lg {
+		max-width: 780px;
+	}
+
+	&.is-xl {
+		max-width: 1080px;
+	}
+}
+
+.kevlo-modal__header,
+.kevlo-drawer__header {
+	display: flex;
+	justify-content: space-between;
+	align-items: flex-start;
+	gap: 16px;
+	padding: 20px 24px;
+	border-bottom: 1px solid var( --kevlo-line-soft );
+
+	h2 {
+		margin: 0;
+		font-size: 18px;
+		font-weight: 600;
+	}
+
+	p {
+		margin: 4px 0 0;
+		color: var( --kevlo-muted );
+		font-size: 13px;
+	}
+}
+
+.kevlo-modal__body,
+.kevlo-drawer__body {
+	padding: 20px 24px;
+	overflow-y: auto;
+	flex: 1;
+}
+
+.kevlo-modal__footer,
+.kevlo-drawer__footer {
+	display: flex;
+	justify-content: flex-end;
+	gap: 8px;
+	padding: 14px 24px;
+	border-top: 1px solid var( --kevlo-line-soft );
+	background: #fafbfc;
+	border-radius: 0 0 var( --kevlo-radius-lg ) var( --kevlo-radius-lg );
+}
+
+.kevlo-drawer__panel {
+	position: absolute;
+	top: 0;
+	right: 0;
+	bottom: 0;
+	max-width: 100vw;
+	background: #fff;
+	box-shadow: var( --kevlo-shadow-lg );
+	display: flex;
+	flex-direction: column;
+	animation: kevlo-slide 0.2s ease-out;
+
+	.kevlo-drawer__footer {
+		border-radius: 0;
+	}
+}
+
+.admin-bar .kevlo-drawer__panel {
+	top: 32px;
+}
+
+.kevlo-dropdown {
+	position: relative;
+	display: inline-flex;
+
+	&__menu {
+		position: absolute;
+		top: calc( 100% + 4px );
+		z-index: 100060;
+		min-width: 200px;
+		background: #fff;
+		border: 1px solid var( --kevlo-line-soft );
+		border-radius: var( --kevlo-radius );
+		box-shadow: var( --kevlo-shadow-lg );
+		padding: 6px;
+		animation: kevlo-pop 0.12s ease-out;
+
+		&.is-right {
+			right: 0;
+		}
+
+		&.is-left {
+			left: 0;
+		}
+
+		button {
+			display: flex;
+			align-items: center;
+			gap: 10px;
+			width: 100%;
+			padding: 8px 12px;
+			border: 0;
+			background: none;
+			border-radius: 6px;
+			text-align: left;
+			font-size: 14px;
+			font-family: var( --kevlo-font );
+			color: var( --kevlo-ink );
+			cursor: pointer;
+			white-space: nowrap;
+
+			&:hover:not( :disabled ) {
+				background: var( --kevlo-blue-50 );
+			}
+
+			&:disabled {
+				opacity: 0.45;
+				cursor: default;
+			}
+
+			&.is-danger {
+				color: var( --kevlo-red );
+			}
+		}
+
+		hr {
+			border: 0;
+			border-top: 1px solid var( --kevlo-line-soft );
+			margin: 4px 0;
+		}
+	}
+}
+
+.kevlo-tooltip {
+	position: relative;
+	display: inline-flex;
+
+	&__bubble {
+		position: absolute;
+		bottom: calc( 100% + 6px );
+		left: 50%;
+		transform: translateX( -50% );
+		background: var( --kevlo-ink );
+		color: #fff;
+		font-size: 12px;
+		line-height: 1.4;
+		padding: 6px 10px;
+		border-radius: 6px;
+		width: max-content;
+		max-width: 260px;
+		pointer-events: none;
+		opacity: 0;
+		transition: opacity 0.12s;
+		z-index: 100070;
+	}
+
+	&:hover &__bubble,
+	&:focus &__bubble {
+		opacity: 1;
+	}
+}
+
+.kevlo-tabs {
+	display: flex;
+	gap: 24px;
+	// The grey line is drawn inside the bar (not as a border the tabs
+	// overlap), so nothing spills over and no scrollbar appears.
+	box-shadow: inset 0 -1px 0 var( --kevlo-line );
+	margin-bottom: 20px;
+	// Narrow screens can swipe through the tabs; no visible scrollbar.
+	overflow-x: auto;
+	overflow-y: hidden;
+	scrollbar-width: none;
+
+	&::-webkit-scrollbar {
+		display: none;
+	}
+
+	&__tab {
+		background: none;
+		border: 0;
+		padding: 10px 0;
+		font-size: 14px;
+		font-family: var( --kevlo-font );
+		font-weight: 500;
+		color: var( --kevlo-muted );
+		border-bottom: 2px solid transparent;
+		cursor: pointer;
+		white-space: nowrap;
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+
+		&:hover {
+			color: var( --kevlo-ink );
+		}
+
+		&.is-active {
+			color: var( --kevlo-blue );
+			border-bottom-color: var( --kevlo-blue );
+		}
+	}
+
+	&__count {
+		background: var( --kevlo-line-soft );
+		color: var( --kevlo-text );
+		border-radius: 10px;
+		padding: 0 7px;
+		font-size: 12px;
+	}
+}
+
+.kevlo-segmented {
+	display: inline-flex;
+	background: var( --kevlo-line-soft );
+	border-radius: 18px;
+	padding: 3px;
+
+	button {
+		border: 0;
+		background: none;
+		padding: 5px 14px;
+		border-radius: 15px;
+		font-size: 13px;
+		font-family: var( --kevlo-font );
+		color: var( --kevlo-text );
+		cursor: pointer;
+
+		&.is-active {
+			background: #fff;
+			color: var( --kevlo-ink );
+			box-shadow: var( --kevlo-shadow-sm );
+			font-weight: 500;
+		}
+	}
+}
+
+/* -------------------------------------------------------- Feedback states */
+
+.kevlo-spinner {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	color: var( --kevlo-muted );
+
+	&.is-block {
+		display: flex;
+		justify-content: center;
+		padding: 60px 0;
+	}
+
+	&__ring {
+		display: inline-block;
+		border: 2px solid var( --kevlo-blue-100 );
+		border-top-color: var( --kevlo-blue );
+		border-radius: 50%;
+		animation: kevlo-spin 0.7s linear infinite;
+	}
+}
+
+.kevlo-skeleton {
+	display: inline-block;
+	background: linear-gradient( 90deg, #edf1f4 25%, #f6f8fa 50%, #edf1f4 75% );
+	background-size: 200% 100%;
+	animation: kevlo-shimmer 1.2s infinite;
+}
+
+.kevlo-toasts {
+	position: fixed;
+	bottom: 24px;
+	left: 50%;
+	transform: translateX( -50% );
+	z-index: 100100;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	align-items: center;
+}
+
+.kevlo-toast {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	background: var( --kevlo-ink );
+	color: #fff;
+	padding: 10px 14px 10px 16px;
+	border-radius: 22px;
+	box-shadow: var( --kevlo-shadow-lg );
+	font-size: 14px;
+	animation: kevlo-pop 0.18s ease-out;
+
+	&.is-success .kevlo-icon {
+		color: #6ee7a8;
+	}
+
+	&.is-error {
+		background: #b42328;
+	}
+
+	button {
+		display: inline-flex;
+		background: none;
+		border: 0;
+		color: #fff;
+		opacity: 0.7;
+		cursor: pointer;
+		padding: 2px;
+	}
+}
+
+/* ------------------------------------------------------------------- Stats */
+
+.kevlo-stat {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	text-align: left;
+	background: #fff;
+	border: 1px solid var( --kevlo-line-soft );
+	border-radius: var( --kevlo-radius-lg );
+	box-shadow: var( --kevlo-shadow-sm );
+	padding: 18px 20px;
+	overflow: hidden;
+	font-family: var( --kevlo-font );
+	min-width: 0;
+
+	&.is-clickable {
+		cursor: pointer;
+
+		&:hover {
+			border-color: var( --kevlo-blue-100 );
+			box-shadow: var( --kevlo-shadow );
+		}
+	}
+
+	&__top {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+	}
+
+	&__label {
+		font-size: 13px;
+		color: var( --kevlo-muted );
+	}
+
+	&__icon {
+		width: 28px;
+		height: 28px;
+		border-radius: 50%;
+		background: var( --kevlo-blue-50 );
+		color: var( --kevlo-blue );
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+	}
+
+	&__value {
+		font-size: 26px;
+		font-weight: 700;
+		color: var( --kevlo-ink );
+		line-height: 1.2;
+	}
+
+	&__bottom {
+		display: flex;
+		gap: 8px;
+		align-items: center;
+		font-size: 12px;
+		min-height: 18px;
+	}
+
+	&__change {
+		font-weight: 600;
+
+		&.is-good {
+			color: #17804a;
+		}
+
+		&.is-bad {
+			color: #b42328;
+		}
+	}
+
+	&__hint {
+		color: var( --kevlo-muted );
+	}
+
+	.kevlo-sparkline {
+		position: absolute;
+		right: 0;
+		bottom: 0;
+		width: 45%;
+		height: 32px;
+		opacity: 0.6;
+	}
+}
+
+.kevlo-dl {
+	margin: 0;
+
+	&__row {
+		display: flex;
+		justify-content: space-between;
+		gap: 16px;
+		padding: 9px 0;
+		border-bottom: 1px solid var( --kevlo-line-soft );
+		font-size: 13px;
+
+		&:last-child {
+			border-bottom: 0;
+		}
+	}
+
+	dt {
+		color: var( --kevlo-muted );
+	}
+
+	dd {
+		margin: 0;
+		color: var( --kevlo-ink );
+		font-weight: 500;
+		text-align: right;
+	}
+}
+
+.kevlo-meter {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+
+	&__label {
+		font-size: 12px;
+		color: var( --kevlo-muted );
+	}
+
+	&__track {
+		height: 6px;
+		border-radius: 3px;
+		background: var( --kevlo-line-soft );
+		overflow: hidden;
+
+		&.is-blue .kevlo-meter__fill {
+			background: var( --kevlo-blue );
+		}
+
+		&.is-green .kevlo-meter__fill {
+			background: var( --kevlo-green );
+		}
+
+		&.is-amber .kevlo-meter__fill {
+			background: var( --kevlo-amber );
+		}
+
+		&.is-red .kevlo-meter__fill {
+			background: var( --kevlo-red );
+		}
+	}
+
+	&__fill {
+		display: block;
+		height: 100%;
+		border-radius: 3px;
+	}
+}
+
+/* ------------------------------------------------------------------ Charts */
+
+.kevlo-chart {
+	position: relative;
+	width: 100%;
+
+	svg {
+		display: block;
+		width: 100%;
+		height: auto;
+		overflow: visible;
+	}
+
+	&.is-empty {
+		background: repeating-linear-gradient( 0deg, var( --kevlo-line-soft ) 0 1px, transparent 1px 44px );
+		border-radius: var( --kevlo-radius );
+	}
+
+	&__grid {
+		stroke: var( --kevlo-line-soft );
+		stroke-width: 1;
+		vector-effect: non-scaling-stroke;
+	}
+
+	&__axis {
+		fill: var( --kevlo-muted );
+		font-size: 11px;
+		font-family: var( --kevlo-font );
+	}
+
+	&__cursor {
+		stroke: var( --kevlo-line );
+		stroke-dasharray: 3 3;
+		vector-effect: non-scaling-stroke;
+	}
+
+	&__tooltip {
+		position: absolute;
+		top: 0;
+		transform: translateX( -50% );
+		background: var( --kevlo-ink );
+		color: #fff;
+		border-radius: 6px;
+		padding: 8px 10px;
+		font-size: 12px;
+		display: flex;
+		flex-direction: column;
+		gap: 2px;
+		pointer-events: none;
+		white-space: nowrap;
+		z-index: 2;
+
+		i {
+			display: inline-block;
+			width: 8px;
+			height: 8px;
+			border-radius: 2px;
+			margin-right: 6px;
+		}
+	}
+
+	&__legend {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 16px;
+		margin-top: 10px;
+		font-size: 12px;
+		color: var( --kevlo-text );
+
+		i {
+			display: inline-block;
+			width: 10px;
+			height: 10px;
+			border-radius: 3px;
+			margin-right: 6px;
+			vertical-align: -1px;
+		}
+	}
+}
+
+.kevlo-funnel {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+
+	&__row {
+		display: grid;
+		grid-template-columns: 180px 1fr 110px;
+		gap: 16px;
+		align-items: center;
+	}
+
+	&__label {
+		display: flex;
+		flex-direction: column;
+
+		strong {
+			color: var( --kevlo-ink );
+			font-weight: 500;
+			font-size: 13px;
+		}
+
+		small {
+			color: var( --kevlo-muted );
+			font-size: 12px;
+		}
+	}
+
+	&__bar {
+		height: 28px;
+		background: var( --kevlo-line-soft );
+		border-radius: 6px;
+		overflow: hidden;
+
+		span {
+			display: block;
+			height: 100%;
+			background: linear-gradient( 90deg, var( --kevlo-blue ), #4f93ff );
+			border-radius: 6px;
+		}
+	}
+
+	&__value {
+		text-align: right;
+		font-weight: 600;
+		color: var( --kevlo-ink );
+		display: flex;
+		flex-direction: column;
+
+		small {
+			color: var( --kevlo-muted );
+			font-weight: 400;
+			font-size: 12px;
+		}
+	}
+}
+
+.kevlo-donut {
+	display: flex;
+	align-items: center;
+	gap: 24px;
+
+	&__total {
+		font-size: 18px;
+		font-weight: 700;
+		fill: var( --kevlo-ink );
+		font-family: var( --kevlo-font );
+	}
+
+	&__caption {
+		font-size: 11px;
+		fill: var( --kevlo-muted );
+		font-family: var( --kevlo-font );
+	}
+
+	&__legend {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		flex: 1;
+		display: flex;
+		flex-direction: column;
+		gap: 8px;
+		font-size: 13px;
+
+		li {
+			display: flex;
+			align-items: center;
+			gap: 8px;
+		}
+
+		i {
+			width: 10px;
+			height: 10px;
+			border-radius: 3px;
+		}
+
+		span {
+			flex: 1;
+		}
+
+		strong {
+			color: var( --kevlo-ink );
+		}
+	}
+}
+
+/* -------------------------------------------------------------- Rich text */
+
+.kevlo-rte {
+	border: 1px solid var( --kevlo-line );
+	border-radius: var( --kevlo-radius );
+	background: #fff;
+	overflow: visible;
+
+	&:focus-within {
+		border-color: var( --kevlo-blue );
+		box-shadow: 0 0 0 3px var( --kevlo-blue-100 );
+	}
+
+	&__toolbar {
+		display: flex;
+		align-items: center;
+		gap: 2px;
+		padding: 6px 8px;
+		border-bottom: 1px solid var( --kevlo-line-soft );
+		background: #fafbfc;
+		border-radius: var( --kevlo-radius ) var( --kevlo-radius ) 0 0;
+	}
+
+	&__tool {
+		min-width: 30px;
+		height: 28px;
+		border: 0;
+		border-radius: 6px;
+		background: none;
+		cursor: pointer;
+		color: var( --kevlo-text );
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		font-size: 14px;
+		font-family: var( --kevlo-font );
+
+		&:hover {
+			background: var( --kevlo-blue-50 );
+			color: var( --kevlo-blue );
+		}
+
+		&.is-text {
+			padding: 0 10px;
+			font-size: 12px;
+			font-weight: 500;
+		}
+	}
+
+	&__spacer {
+		flex: 1;
+	}
+
+	&__toolbar {
+		flex-wrap: wrap;
+	}
+
+	&__sep {
+		width: 1px;
+		height: 18px;
+		margin: 0 4px;
+		background: var( --kevlo-line );
+	}
+
+	&__color {
+		position: relative;
+		display: inline-flex;
+	}
+
+	&__color-a {
+		font-weight: 700;
+		border-bottom: 3px solid #dc2626;
+		line-height: 1;
+		padding: 0 1px 1px;
+	}
+
+	&__swatches {
+		position: absolute;
+		top: calc( 100% + 6px );
+		left: 0;
+		z-index: 30;
+		width: 188px;
+		padding: 10px;
+		background: #fff;
+		border: 1px solid var( --kevlo-line );
+		border-radius: var( --kevlo-radius );
+		box-shadow: 0 8px 24px rgba( 16, 24, 40, 0.14 );
+	}
+
+	&__swatch-grid {
+		display: grid;
+		grid-template-columns: repeat( 6, 1fr );
+		gap: 6px;
+	}
+
+	&__swatch {
+		width: 24px;
+		height: 24px;
+		border: 1px solid rgba( 0, 0, 0, 0.12 );
+		border-radius: 6px;
+		cursor: pointer;
+		padding: 0;
+
+		&:hover {
+			transform: scale( 1.1 );
+		}
+	}
+
+	&__swatch-custom {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		margin-top: 10px;
+		font-size: 12px;
+		color: var( --kevlo-text );
+
+		input {
+			width: 36px;
+			height: 24px;
+			padding: 0;
+			border: 1px solid var( --kevlo-line );
+			border-radius: 6px;
+			cursor: pointer;
+		}
+	}
+
+	&__swatch-reset {
+		display: block;
+		width: 100%;
+		margin-top: 8px;
+		padding: 6px;
+		border: 0;
+		border-radius: 6px;
+		background: var( --kevlo-line-soft );
+		font-size: 12px;
+		cursor: pointer;
+	}
+
+	&__linkbar {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		padding: 7px 12px;
+		border-bottom: 1px solid var( --kevlo-line-soft );
+		background: var( --kevlo-blue-50 );
+		font-size: 13px;
+		color: var( --kevlo-text );
+	}
+
+	&__linkbar-text {
+		flex: 1;
+		min-width: 0;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	&__quicklinks {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 6px;
+		margin-top: -4px;
+		font-size: 12px;
+		color: var( --kevlo-text );
+
+		button {
+			padding: 3px 10px;
+			border: 1px solid var( --kevlo-line );
+			border-radius: 999px;
+			background: #fff;
+			font-size: 12px;
+			cursor: pointer;
+
+			&:hover,
+			&.is-active {
+				border-color: var( --kevlo-blue );
+				color: var( --kevlo-blue );
+				background: var( --kevlo-blue-50 );
+			}
+		}
+	}
+
+	&__remove {
+		color: #b42318;
+	}
+
+	&__content {
+		padding: 14px 16px;
+		outline: none;
+		font-size: 15px;
+		line-height: 1.6;
+		color: var( --kevlo-ink );
+
+		&:empty::before {
+			content: attr( data-placeholder );
+			color: #a6b6c4;
+		}
+
+		p {
+			margin: 0 0 12px;
+		}
+
+		a {
+			cursor: text;
+		}
+
+		// Buttons look like buttons while editing, as they will in the email.
+		a.button {
+			display: inline-block;
+			padding: 10px 22px;
+			border-radius: 6px;
+			background: var( --kevlo-blue );
+			color: #fff;
+			font-weight: 600;
+			text-decoration: none;
+		}
+	}
+
+	&__html {
+		display: block;
+		width: 100%;
+		border: 0;
+		padding: 14px 16px;
+		font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+		font-size: 13px;
+		resize: vertical;
+		outline: none;
+		box-shadow: none;
+		border-radius: 0 0 var( --kevlo-radius ) var( --kevlo-radius );
+	}
+
+	&.is-plain &__html {
+		font-family: var( --kevlo-font );
+		font-size: 14px;
+	}
+
+	&__meta {
+		padding: 6px 12px;
+		font-size: 12px;
+		color: var( --kevlo-muted );
+		border-top: 1px solid var( --kevlo-line-soft );
+	}
+}
+
+/* -------------------------------------------------------------- Animations */
+
+@keyframes kevlo-spin {
+	to {
+		transform: rotate( 360deg );
+	}
+}
+
+@keyframes kevlo-shimmer {
+	0% {
+		background-position: 200% 0;
+	}
+
+	100% {
+		background-position: -200% 0;
+	}
+}
+
+@keyframes kevlo-fade {
+	from {
+		opacity: 0;
+	}
+}
+
+@keyframes kevlo-pop {
+	from {
+		opacity: 0;
+		transform: translateY( 4px ) scale( 0.98 );
+	}
+}
+
+@keyframes kevlo-slide {
+	from {
+		transform: translateX( 24px );
+		opacity: 0;
+	}
+}
+
+@media ( prefers-reduced-motion: reduce ) {
+	.kevlo-root *,
+	.kevlo-root *::before,
+	.kevlo-root *::after {
+		animation: none !important;
+		transition: none !important;
+	}
+}
+
+/* ------------------------------------------------------------ Lookup select */
+
+.kevlo-lookup {
+	position: relative;
+
+	&__control {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 6px;
+		align-items: center;
+		min-height: 36px;
+		padding: 4px 8px;
+		border: 1px solid var( --kevlo-line );
+		border-radius: var( --kevlo-radius );
+		background: #fff;
+		cursor: text;
+
+		&:focus-within {
+			border-color: var( --kevlo-blue );
+			box-shadow: 0 0 0 3px var( --kevlo-blue-100 );
+		}
+
+		input {
+			flex: 1;
+			min-width: 120px;
+			border: 0;
+			outline: none;
+			box-shadow: none;
+			padding: 2px 4px;
+			font-size: 14px;
+			background: transparent;
+		}
+	}
+
+	&__chip {
+		display: inline-flex;
+		align-items: center;
+		gap: 4px;
+		background: var( --kevlo-blue-50 );
+		color: var( --kevlo-blue-700 );
+		border-radius: 12px;
+		padding: 2px 6px 2px 10px;
+		font-size: 13px;
+
+		button {
+			display: inline-flex;
+			border: 0;
+			background: none;
+			color: inherit;
+			cursor: pointer;
+			padding: 2px;
+		}
+	}
+
+	&__menu {
+		position: absolute;
+		z-index: 100060;
+		top: calc( 100% + 4px );
+		left: 0;
+		right: 0;
+		max-height: 260px;
+		overflow-y: auto;
+		background: #fff;
+		border: 1px solid var( --kevlo-line-soft );
+		border-radius: var( --kevlo-radius );
+		box-shadow: var( --kevlo-shadow-lg );
+		padding: 6px;
+
+		button {
+			display: block;
+			width: 100%;
+			text-align: left;
+			border: 0;
+			background: none;
+			padding: 8px 10px;
+			border-radius: 6px;
+			font-size: 14px;
+			cursor: pointer;
+			color: var( --kevlo-ink );
+
+			&:hover {
+				background: var( --kevlo-blue-50 );
+			}
+		}
+	}
+
+	&__empty {
+		display: block;
+		padding: 8px 10px;
+		color: var( --kevlo-muted );
+		font-size: 13px;
+	}
+}
+
+/* -------------------------------------------- Offer conditions and dates */
+
+.kevlo-offer-conditions {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+
+	&__dates {
+		display: grid;
+		grid-template-columns: repeat( auto-fit, minmax( 180px, 1fr ) );
+		gap: 12px;
+	}
+
+	> .kevlo-button {
+		align-self: flex-start;
+	}
+
+	/* Compact, whatever size the screen's other inputs are: every box in a
+	 * condition is 40px tall, a picker grows only when its chips wrap, and
+	 * "all of these / any of these" is a small inline dropdown. */
+	.kevlo-rule-group {
+		padding: 12px 14px;
+	}
+
+	.kevlo-rule-group__head {
+		gap: 8px;
+		margin-bottom: 10px;
+		font-size: 14px;
+
+		.kevlo-select {
+			width: auto;
+			min-width: 0;
+			height: 32px;
+			min-height: 32px;
+			padding: 0 28px 0 10px;
+			font-size: 14px;
+			font-weight: 600;
+			line-height: 30px;
+		}
+	}
+
+	.kevlo-rule__inputs {
+		grid-template-columns: minmax( 150px, 1fr ) minmax( 120px, 0.8fr ) minmax( 180px, 1.6fr );
+		align-items: start;
+
+		.kevlo-select,
+		> .kevlo-input {
+			height: 40px;
+			min-height: 40px;
+			padding-top: 0;
+			padding-bottom: 0;
+			font-size: 14px;
+			line-height: 38px;
+		}
+
+		.kevlo-lookup__control {
+			min-height: 40px;
+			height: auto;
+			padding: 4px 8px;
+			font-size: 14px;
+
+			input {
+				height: 30px;
+				min-height: 0;
+				padding: 0 4px;
+				font-size: 14px;
+			}
+		}
+	}
+
+	.kevlo-rule-group__joiner {
+		margin: 4px 0 4px 10px;
+	}
+}
+
+/* ------------------------------------------------------------- Rule builder */
+
+.kevlo-rule-group {
+	border: 1px solid var( --kevlo-line );
+	border-radius: var( --kevlo-radius-lg );
+	padding: 14px 16px;
+	background: #fff;
+
+	&.is-depth-1 {
+		background: #f7f9fb;
+		border-left: 3px solid var( --kevlo-blue );
+	}
+
+	&.is-depth-2 {
+		background: #fff;
+		border-left: 3px solid var( --kevlo-purple );
+	}
+
+	&__head {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		margin-bottom: 12px;
+		font-weight: 500;
+		color: var( --kevlo-ink );
+
+		.kevlo-select {
+			width: auto;
+			min-width: 150px;
+		}
+
+		.kevlo-icon-button {
+			margin-left: auto;
+		}
+	}
+
+	&__item {
+		position: relative;
+	}
+
+	&__joiner {
+		display: inline-block;
+		margin: 6px 0 6px 12px;
+		font-size: 11px;
+		font-weight: 600;
+		text-transform: uppercase;
+		letter-spacing: 0.06em;
+		color: var( --kevlo-muted );
+	}
+
+	&__empty {
+		margin: 0 0 8px;
+		color: var( --kevlo-muted );
+		font-size: 13px;
+	}
+
+	&__actions {
+		display: flex;
+		gap: 6px;
+		margin-top: 10px;
+	}
+}
+
+.kevlo-rule {
+	display: grid;
+	grid-template-columns: 1fr auto;
+	gap: 6px 8px;
+	align-items: start;
+
+	&__inputs {
+		display: grid;
+		grid-template-columns: minmax( 180px, 1.2fr ) minmax( 140px, 0.9fr ) minmax( 180px, 1.4fr );
+		gap: 8px;
+		align-items: start;
+	}
+
+	&__help {
+		grid-column: 1 / -1;
+		margin: 0;
+		color: var( --kevlo-muted );
+		font-size: 12px;
+	}
+
+	&__pair {
+		display: flex;
+		align-items: center;
+		gap: 6px;
+
+		> span {
+			color: var( --kevlo-muted );
+			font-size: 13px;
+		}
+	}
+
+	&__multi {
+		min-height: 90px;
+	}
+
+	&__purchase {
+		display: flex;
+		flex-direction: column;
+		gap: 6px;
+	}
+
+	&__purchase-extra {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 6px;
+	}
+}
+
+@media ( max-width: 960px ) {
+	.kevlo-rule__inputs {
+		grid-template-columns: 1fr;
+	}
+}
+
+/* A value with a muted second line under it (table cells). */
+.kevlo-cell-stack {
+	display: flex;
+	flex-direction: column;
+
+	small {
+		color: var( --kevlo-muted );
+		font-size: 12px;
+	}
+}
+
+/* Kevlo Pro: badge and locked items in the free plugin. */
+.kevlo-pro-badge {
+	display: inline-flex;
+	align-items: center;
+	margin-left: 6px;
+	padding: 1px 7px;
+	border-radius: 999px;
+	background: linear-gradient( 135deg, #7c3aed, #2563eb );
+	color: #fff;
+	font-size: 10px;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+	line-height: 16px;
+	text-transform: uppercase;
+	vertical-align: middle;
+	white-space: nowrap;
+}
+
+.kevlo-picker__item.is-locked .kevlo-picker__button,
+.kevlo-recipe-card.is-locked {
+	opacity: 0.78;
+}
+
+.kevlo-picker__item.is-locked .kevlo-picker__button:hover,
+.kevlo-recipe-card.is-locked:hover {
+	opacity: 1;
+}
+
+.kevlo-upgrade__text {
+	margin: 0 0 12px;
+	font-size: 14px;
+	line-height: 1.55;
+}
+
+.kevlo-upgrade__list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+
+	li {
+		position: relative;
+		padding: 3px 0 3px 22px;
+		color: var( --kevlo-muted );
+
+		&::before {
+			content: "✓";
+			position: absolute;
+			left: 2px;
+			color: var( --kevlo-green, #16a34a );
+			font-weight: 700;
+		}
+	}
+}
+
+.kevlo-locked-option {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	color: var( --kevlo-muted );
+}
+
+.kevlo-fieldset-reset {
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+
+	&:disabled {
+		opacity: 0.6;
+	}
+}
+
+.kevlo-form-template.is-locked {
+	opacity: 0.8;
+}
+
+/* Kevlo → Checkout fields (now in Kevlo Checkout) */
+.kevlo-checkout-moved__body {
+	display: flex;
+	gap: 18px;
+	align-items: flex-start;
+	max-width: 720px;
+
+	h2 {
+		margin: 0 0 6px;
+		font-size: 18px;
+	}
+
+	p {
+		margin: 0 0 16px;
+	}
+
+	> svg {
+		flex-shrink: 0;
+		color: var( --kevlo-blue );
+	}
+}
+
+/* Disabled dropdowns keep a single arrow (WordPress resets the background). */
+.kevlo-root .kevlo-select:disabled {
+	background-repeat: no-repeat;
+	background-position: right 8px top 55%;
+	background-size: 16px 16px;
+}
+
+// A/B tests (order bumps, cart offers).
+.kevlo-ab {
+	margin-top: 6px;
+	padding-top: 14px;
+	border-top: 1px dashed #e3e6ec;
+
+	&__body {
+		margin-top: 14px;
+	}
+
+	&__row {
+		display: grid;
+		grid-template-columns: minmax( 0, 1fr ) 160px;
+		gap: 12px;
+
+		@media ( max-width: 600px ) {
+			grid-template-columns: minmax( 0, 1fr );
+		}
+	}
+
+	&__results {
+		padding: 12px 14px;
+		border-radius: 10px;
+		background: #f7f8fa;
+	}
+
+	&__table {
+		width: 100%;
+		border-collapse: collapse;
+		font-size: 13px;
+
+		th,
+		td {
+			padding: 6px 8px;
+			text-align: right;
+		}
+
+		th:first-child {
+			text-align: left;
+		}
+
+		thead th {
+			color: #6b7280;
+			font-weight: 500;
+		}
+
+		tbody tr + tr {
+			border-top: 1px solid #e6e8ec;
+		}
+
+		.is-winner th,
+		.is-winner td {
+			color: #047857;
+			font-weight: 600;
+		}
+	}
+
+	&__verdict {
+		margin: 10px 0;
+		font-size: 13px;
+	}
+
+	&__actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+	}
+}
+
+/* Colour schemes and "Match my site" (cart and checkout). */
+.kevlo-presets {
+	margin-bottom: 16px;
+
+	&__row {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 8px;
+	}
+
+	&__swatch {
+		display: grid;
+		place-items: center;
+		width: 30px;
+		height: 30px;
+		padding: 0;
+		border: 2px solid #fff;
+		border-radius: 50%;
+		background: var( --swatch );
+		color: #fff;
+		box-shadow: 0 0 0 1px var( --kevlo-line );
+		cursor: pointer;
+		transition: transform 0.12s ease, box-shadow 0.12s ease;
+
+		&:hover {
+			transform: scale( 1.08 );
+		}
+
+		&:focus-visible,
+		&.is-active {
+			box-shadow: 0 0 0 2px var( --swatch );
+			outline: none;
+		}
+	}
+
+	&__row > .kevlo-button {
+		margin-left: 4px;
+	}
+
+	p {
+		margin: 8px 0 0;
+		font-size: 12px;
+	}
+
+	&__found {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		color: var( --kevlo-ink );
+	}
+
+	&__dot {
+		flex: none;
+		width: 12px;
+		height: 12px;
+		border-radius: 50%;
+	}
+}
+
+/* Free edition: "here's where Pro would help", with the store's own numbers */
+.kevlo-pro-insight {
+	display: flex;
+	gap: 14px;
+	align-items: center;
+	margin: 0 0 20px;
+	padding: 14px 16px;
+	border: 1px solid var( --kevlo-line );
+	border-left: 3px solid var( --kevlo-purple );
+	border-radius: var( --kevlo-radius-lg );
+	background: var( --kevlo-surface );
+	box-shadow: var( --kevlo-shadow-sm );
+
+	&__icon {
+		display: inline-flex;
+		flex: none;
+		align-items: center;
+		justify-content: center;
+		width: 36px;
+		height: 36px;
+		border-radius: 50%;
+		background: rgba( 107, 70, 255, 0.1 );
+		color: var( --kevlo-purple );
+	}
+
+	&__body {
+		flex: 1;
+		min-width: 0;
+
+		strong {
+			display: block;
+			color: var( --kevlo-ink );
+			font-size: 14px;
+		}
+
+		p {
+			margin: 2px 0 0;
+			color: var( --kevlo-text );
+			font-size: 13px;
+			line-height: 1.5;
+		}
+	}
+
+	&__actions {
+		display: flex;
+		flex: none;
+		gap: 6px;
+		align-items: center;
+	}
+
+	@media ( max-width: 782px ) {
+		flex-wrap: wrap;
+	}
+}
+
+.kevlo-grid + .kevlo-pro-insight {
+	margin-top: 20px;
+}

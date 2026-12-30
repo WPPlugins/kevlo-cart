@@ -1,0 +1,16 @@
+{
+    "name": "kevlo-cart",
+    "private": true,
+    "description": "Source of build/. Run \"npm install\" then \"npm run build\" to rebuild it.",
+    "license": "GPL-2.0-or-later",
+    "scripts": {
+        "build": "wp-scripts build src/cart/index.js --output-path=build"
+    },
+    "dependencies": {
+        "classnames": "^2.5.1",
+        "qrcode-generator": "^1.5.2"
+    },
+    "devDependencies": {
+        "@wordpress/scripts": "30.4.0"
+    }
+}
